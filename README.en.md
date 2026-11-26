@@ -1,22 +1,12 @@
 <div align="center">
 
-# EvoFlow
+# OneAgent
 
-**Evolutionary Workflow.**
+**An AI agent workspace for individuals and teams.**
 
-**Going forward, this project is iterated and self-evolved by AI employees in the EvoFlow R&D department.**
+Chat, planning, tasks, multi-agent collaboration, skills, tools, and observable long-running execution.
 
-Built by [EvovexAI](https://www.evovexai.com): AI employees finish long-running work — plan, decompose, execute, recover, and deliver, with full observability and human gates.
-
-[![Release](https://img.shields.io/github/v/release/EvovexAI/EvoFlow?style=flat-square&color=6366f1)](https://github.com/EvovexAI/EvoFlow/releases)
-[![License](https://img.shields.io/badge/license-Source--available%20Non--Commercial-orange?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748b?style=flat-square)](https://github.com/EvovexAI/EvoFlow/releases)
-[![Docs](https://img.shields.io/badge/docs-evovexai.com-6366f1?style=flat-square)](https://www.evovexai.com/docs/chat/evopanel)
-[![Contact](https://img.shields.io/badge/contact-cloud%40evovexai.com-64748b?style=flat-square&logo=gmail&logoColor=white)](mailto:cloud@evovexai.com)
-
-[Download](https://github.com/EvovexAI/EvoFlow/releases) · [Quick Start](#quick-start) · [Docs](docs/index.md) · [Contributing](CONTRIBUTING.md) · [中文](README.md)
-
-<sub>License: source-available (PolyForm Noncommercial) · personal / research / non-commercial use · commercial use needs written authorization · <strong>not</strong> an OSI open-source license. See [License](#license).</sub>
+[Quick Start](#quick-start) · [Project Structure](#project-structure) · [Development](#development) · [License](#license) · [中文](README.md)
 
 </div>
 
@@ -24,128 +14,150 @@ Built by [EvovexAI](https://www.evovexai.com): AI employees finish long-running 
 
 ## Overview
 
-**Going forward, this project is iterated and self-evolved by AI employees in the EvoFlow R&D department.**
+OneAgent is a workspace for sustained agent execution. Beyond chat, it brings task planning, decomposition, execution, recovery, and delivery into one interface.
 
-EvoFlow = **Evo**lutionary **Flow**: not another chat window, but work that can evolve as an organization — AI employees with posts, duty shifts, approvals, and reports; experience lands in the Asset Center so the next round starts smarter. The control plane covers chat, Plan, Goal, task center, workflows, and observability.
+Repository:
 
-Further reading: [Why EvoFlow](docs/user/explanation/why-evoflow.md) · [Ecosystem comparison (DeerFlow / Hermes / Codex / OpenClaw)](docs/user/explanation/ecosystem-comparison.md) · [Agent system](docs/user/explanation/agent-system.md)
-
----
+```text
+https://github.com/woainiquanjia/OneAgent
+```
 
 ## Capabilities
 
-- **Chat / Plan / Goal** — everyday collaboration; reviewable plans before execution; long jobs in the background
-- **Agent Teams · smart employees** — multi-agent division of labor; on-duty posts with checkpoint approval and reports
-- **App Center / automation** — productize multi-node fixed business workflows; schedules and IM dispatch
-- **Workspace · code index** — project-directory bounds; symbol/import graphs for agent retrieval
-- **Self-evolution** — Asset Center (experience / reflection / profiles); this project is continuously iterated by EvoFlow R&D AI employees
-- **Governance suite** — multi-account / SSO, cost ledger, ops observability, Security Center
-- **Resource market** — install packs and extension apps; Skills and MCP for capability expansion
-- **Sandbox & observability** — isolated execution; visible tasks, tool calls, and usage
-
----
+- **AI chat**: model configuration, streaming conversations, context management, and session workspaces.
+- **Plans and long-running tasks**: Plan and Goal workflows, task decomposition, background execution, and progress tracking.
+- **Multi-agent collaboration**: roles, task handoffs, approvals, and execution records.
+- **Skills and tools**: skill loading, MCP integration, knowledge bases, code indexing, and workspace file operations.
+- **Desktop workspace**: a Tauri-based desktop application with startup screens, system tray integration, and local services.
+- **Voice interaction**: speech input, speech output, and local voice extensions.
+- **Observability and administration**: task status, tool calls, runtime logs, and system health.
 
 ## Quick Start
 
-### Desktop installer
-
-1. Download from [Releases](https://github.com/EvovexAI/EvoFlow/releases) and install.
-2. Open the app → **Settings → Models** → add a provider and API key → test → set as primary.
-3. Chat; use **Plan** for multi-step work and **Goal** for long-running jobs.
-
-<details>
-<summary>macOS: “damaged” / can’t be verified?</summary>
+### Clone
 
 ```bash
-xattr -cr /Applications/EvoFlow.app
+git clone https://github.com/woainiquanjia/OneAgent.git
+cd OneAgent
 ```
 
-Or **System Settings → Privacy & Security → Open Anyway**.
-</details>
+### Requirements
 
-Guides: [5-minute quick start](docs/user/getting-started/quick-start.md) · [Configure models](docs/user/tutorials/configure-models.md)
+- Git
+- Python 3.12+
+- Node.js 22+
+- pnpm 9+
+- uv
+- Rust and platform build tools for desktop builds on Windows
 
-### Run from source
-
-For contributors and self-hosters.
+### Local configuration
 
 ```bash
-git clone https://github.com/EvovexAI/EvoFlow.git
-cd EvoFlow
-cp config.example.yaml config.yaml   # sandbox / tools / channels; models via the UI after start
+cp config.example.yaml config.yaml
 ```
 
-Requires Git, Python 3.12+, Node.js 22+, [uv](https://docs.astral.sh/uv/), and pnpm 9+.
+Windows PowerShell:
+
+```powershell
+Copy-Item config.example.yaml config.yaml
+```
+
+Do not commit `.env`, `config.yaml`, API keys, account credentials, or local runtime data to a public repository.
+
+### Development environment
+
+With the required dependencies installed:
 
 ```bash
-make check && make install && make dev
+make check
+make install
+make dev
 ```
 
-Windows: `.\scripts\windows\dev-stack-isolated.bat`
+Windows development script:
 
-Open the entry URL, configure models in the UI, then verify chat. See [Configure models](docs/user/tutorials/configure-models.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+```powershell
+.\scripts\windows\dev-stack-isolated.bat
+```
 
----
+Local launchers are also included:
 
-## Documentation
+```text
+start-aigant.bat
+start-aigant.ps1
+start-aigant.vbs
+```
 
-Full docs live under [`docs/`](docs/index.md):
+After startup, configure a model provider and API key in the interface, then verify chat and task execution.
 
-- [Downloads](docs/user/getting-started/downloads.md)
-- [Configure models](docs/user/tutorials/configure-models.md)
-- [Plan mode](docs/user/guides/chat/plan-mode.md)
-- [Skills](docs/user/guides/configuration/skill-management.md) · [MCP](docs/user/guides/configuration/tools-mcp.md)
-- [IM channels](docs/user/guides/integration/im-channels.md)
-- [FAQ](docs/user/guides/faq.md)
+## Project Structure
 
-Local preview: `pip install -r requirements-docs.txt && mkdocs serve`
+```text
+OneAgent/
+├── backend/          Python backend, agent runtime, tasks, and channel services
+├── evopanel/         Frontend, desktop application, and Tauri integration
+├── skills/           Skills and related resources
+├── docs/             User and developer documentation
+├── scripts/          Development, build, and maintenance scripts
+├── tools/            Supporting utilities
+└── config.example.yaml
+```
 
----
+## Development
 
-## Contributing
+Install frontend dependencies and start the development server:
 
-Bug reports, docs fixes, and PRs are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), agree to [CLA.md](CLA.md) before submitting, and follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report security issues privately per [SECURITY.md](SECURITY.md) — never paste API keys into public issues.
+```bash
+cd evopanel
+pnpm install
+pnpm dev
+```
 
-Also: [SUPPORT.md](SUPPORT.md)
+Create a production frontend build:
 
-Maintainers shipping a desktop release: **[RELEASE.md](RELEASE.md)** (VERSION / CHANGELOG / PRODUCT-NOTES / latest.json / tag).
+```bash
+pnpm build
+```
 
----
+For desktop builds, use the scripts in `evopanel/package.json` after preparing Rust, Tauri, Node.js, and the required platform dependencies.
 
-## Support the project
+## Local Files and Version Control
 
-If EvoFlow helps you, consider supporting ongoing development and iteration (including customization). A coffee tip is welcome; sponsors who can contribute more are especially appreciated. Support is optional and does not change license terms or grant commercial rights. For commercial use or custom work, contact [cloud@evovexai.com](mailto:cloud@evovexai.com).
+The following remain local and are not uploaded:
 
-<p align="center">
-  <img src="docs/assets/sponsors/wechat.png" width="220" alt="WeChat support QR">
-</p>
+- `.env`, private keys, tokens, API keys, and local account configuration
+- `node_modules/`, `.venv/`, and other dependency directories
+- Databases, logs, caches, and runtime state
+- Build output and temporary files
 
-<p align="center"><sub>WeChat tip / sponsorship</sub></p>
+Regular updates:
 
----
+```bash
+git add .
+git commit -m "Describe your changes"
+git push
+```
+
+Check `git status` before committing to avoid exposing sensitive information.
 
 ## License
 
-Copyright © 2026 **景银泰（EvovexAI）**. [PolyForm Noncommercial License 1.0.0](LICENSE): source-available; personal, research, and non-commercial use allowed; **commercial use requires written authorization** ([cloud@evovexai.com](mailto:cloud@evovexai.com)). **Not an OSI open-source license.** Third-party terms (including ZCode Apache-2.0): [NOTICE](NOTICE). Authorship and contributor rights: [AUTHORS.md](AUTHORS.md), [CLA.md](CLA.md).
+This project contains modifications and extensions to existing code. Original copyrights, third-party rights, and license obligations remain effective regardless of product naming or repository location.
 
----
+Read the applicable terms before use:
+
+- [LICENSE](LICENSE)
+- [NOTICE](NOTICE)
+- [AUTHORS.md](AUTHORS.md)
+
+The current license is the source-available **PolyForm Noncommercial License 1.0.0**. Personal, research, and non-commercial use is permitted; commercial use requires written authorization from the applicable rights holders. This is not an OSI open-source license.
 
 ## Acknowledgements
 
-EvoFlow is an independent product. Development drew design inspiration from [DeerFlow](https://github.com/bytedance/deer-flow), [Hermes Agent](https://github.com/NousResearch/hermes-agent), [OpenClaw](https://github.com/openclaw/openclaw), [OpenAI Codex](https://github.com/openai/codex), [LangGraph](https://github.com/langchain-ai/langgraph) / [LangChain](https://github.com/langchain-ai/langchain), [MCP](https://modelcontextprotocol.io), and [Tauri](https://tauri.app); portions of the UI, protocols, and services are also vendored from / adapted from [ZCode](https://github.com/zai-org/ZCode) (Z.AI Co., Ltd., Apache-2.0) — see the `ZCode (Apache License 2.0)` section of [NOTICE](NOTICE). The Xiaomi (小V) realtime voice path depends on and gratefully acknowledges [Pipecat](https://github.com/pipecat-ai/pipecat) (Daily, BSD-2-Clause) for its frame pipeline, interruption, and TTS orchestration (see [NOTICE](NOTICE)). Full notices: [NOTICE](NOTICE).
+The project uses or draws on technologies and ecosystems including ZCode, LangGraph, LangChain, Model Context Protocol, Tauri, and OpenAI Codex. See [NOTICE](NOTICE) and the relevant component licenses for copyright and third-party terms.
 
 ---
 
-## Contact
-
-[GitHub Issues](https://github.com/EvovexAI/EvoFlow/issues) · [Discussions](https://github.com/EvovexAI/EvoFlow/discussions) · [cloud@evovexai.com](mailto:cloud@evovexai.com) · [evovexai.com](https://www.evovexai.com)
-
-<p align="center">
-  <img src="docs/assets/screenshots/wechat-group-qr.png" width="160" alt="WeChat community QR">
-</p>
-
 <div align="center">
-
-Built by **EvovexAI** · [中文](README.md)
-
+<strong>OneAgent</strong> · Current project source and resources
 </div>

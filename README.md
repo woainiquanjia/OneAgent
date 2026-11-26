@@ -142,7 +142,7 @@ git push
 
 ## 授权说明
 
-本项目包含基于原有 EvoFlow/EvovexAI 代码的修改与扩展。原始版权、第三方组件权利及许可证不因产品名称或仓库地址变化而消失。
+本项目包含对既有代码的修改与扩展。原始版权、第三方组件权利及许可证不因产品名称或仓库地址变化而消失。
 
 使用前请阅读：
 
@@ -154,7 +154,7 @@ git push
 
 ## 技术致谢
 
-项目使用或参考了 EvoFlow、ZCode、LangGraph、LangChain、Model Context Protocol、Tauri、OpenAI Codex 等项目的技术与生态。具体版权和第三方许可信息以 [NOTICE](NOTICE) 及对应组件许可证为准。
+项目使用或参考了 ZCode、LangGraph、LangChain、Model Context Protocol、Tauri、OpenAI Codex 等项目的技术与生态。具体版权和第三方许可信息以 [NOTICE](NOTICE) 及对应组件许可证为准。
 
 ---
 
