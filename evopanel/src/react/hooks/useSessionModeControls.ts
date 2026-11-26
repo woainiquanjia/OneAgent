@@ -1,0 +1,200 @@
+/**
+ * Session mode / thinking / collab server patch helpers.
+ * Extracted from ChatApp.tsx (P12).
+ */
+import {
+  useCallback,
+  type Dispatch,
+  type MutableRefObject,
+  type SetStateAction,
+} from 'react'
+import { wsClient } from '../../lib/ws-client.js'
+import { toast } from '../../components/toast.js'
+import {
+  MODE_TO_SCENARIO,
+  DEFAULT_SESSION_MODES,
+  modeLabel,
+  setSessionModeInMeta,
+  type SessionMode,
+} from '../lib/session-mode.js'
+import {
+  getSessionCollabModeFromMeta,
+  setSessionCollabModeInMeta,
+  setThinkingLevelInMeta,
+  thinkingLevelContext,
+} from '../chat-app/utils/session-meta.js'
+import type { ThinkingLevel } from '../chat-app/utils/storage.js'
+
+type ModeRow = { value: string; label: string; visible: boolean; scenario: string | null }
+
+async function getApi() {
+  const mod = await import('../../lib/tauri-api.js')
+  return mod.api
+}
+
+export function useSessionModeControls(opts: {
+  sessionMode: SessionMode
+  setSessionMode: Dispatch<SetStateAction<SessionMode>>
+  setThinkingLevel: Dispatch<SetStateAction<ThinkingLevel>>
+  setCollabOn: Dispatch<SetStateAction<boolean>>
+  dynamicModes: ModeRow[] | null
+  selectedSessionKey: string
+  sessionRef: MutableRefObject<string>
+}) {
+  const {
+    sessionMode,
+    setSessionMode,
+    setThinkingLevel,
+    setCollabOn,
+    dynamicModes,
+    selectedSessionKey,
+    sessionRef,
+  } = opts
+
+  const reconcileCollabWithMode = useCallback(async (sessionKey: string) => {
+    const api = await getApi()
+    const on = getSessionCollabModeFromMeta(sessionKey)
+    if (on) {
+      await api.chatUpdateContext(sessionKey, {
+        subagent_enabled: true,
+        is_plan_mode: true,
+        collab_phase: 'planning',
+        collab_task_id: null,
+      })
+    } else {
+      await api.chatUpdateContext(sessionKey, { collab_phase: 'idle', collab_task_id: null })
+      // 与 toggleCollab(off) 一致：把磁盘 thread collab 拉回 idle，否则中间件仍按 planning 注入 <collab_phase_context>
+      const threadId = await wsClient.ensureChatThread(sessionKey)
+      if (threadId) {
+        try {
+          await wsClient.putThreadCollabState(threadId, { collab_phase: 'idle', bound_task_id: null })
+        } catch {
+          /* ignore */
+        }
+      }
+    }
+  }, [])
+
+  const applyCollabServerPatch = useCallback(async (sessionKey: string, on: boolean) => {
+    const threadId = on
+      ? await wsClient.ensureChatThread(sessionKey)
+      : (await wsClient.ensureChatThread(sessionKey).catch(() => wsClient.getSessionThreadId(sessionKey)))
+    if (!threadId) return
+    if (on) {
+      const collab = await wsClient.putThreadCollabState(threadId, { collab_phase: 'planning' })
+      const boundTaskId =
+        collab && typeof collab.bound_task_id === 'string' && collab.bound_task_id.trim()
+          ? collab.bound_task_id.trim()
+          : ''
+      if (boundTaskId) {
+        try {
+          const api = await getApi()
+          await api.chatUpdateContext(sessionKey, {
+            collab_task_id: boundTaskId,
+            is_plan_mode: true,
+            collab_phase: 'planning',
+          })
+        } catch {
+          /* ignore */
+        }
+      }
+    } else {
+      await wsClient.putThreadCollabState(threadId, {
+        collab_phase: 'idle',
+        bound_task_id: null,
+      })
+    }
+  }, [])
+
+  const applySessionModePreset = useCallback(
+    async (sessionKey: string, mode: SessionMode) => {
+      const api = await getApi()
+      // Plan / Ask 已下线：一律落 Agent（mode 形参保留兼容）
+      void mode
+      const effectiveMode: SessionMode = 'agent'
+      const scenario = MODE_TO_SCENARIO.agent ?? 'agent'
+      await api.setSessionScenario(sessionKey, scenario)
+      const contextUpdate: Record<string, any> = {
+        session_mode: effectiveMode,
+        thinking_type: 'auto',
+        thinking_enabled: null,
+        reasoning_effort: null,
+        is_plan_mode: false,
+        subagent_enabled: false,
+      }
+      setThinkingLevel('auto')
+      setThinkingLevelInMeta(sessionKey, 'auto')
+      wsClient.updateSessionContext(sessionKey, contextUpdate)
+      await api.chatUpdateContext(sessionKey, contextUpdate)
+      if (getSessionCollabModeFromMeta(sessionKey)) {
+        setSessionCollabModeInMeta(sessionKey, false)
+        setCollabOn(false)
+        await applyCollabServerPatch(sessionKey, false)
+      }
+      await reconcileCollabWithMode(sessionKey)
+    },
+    [setThinkingLevel, setCollabOn, applyCollabServerPatch, reconcileCollabWithMode],
+  )
+
+  const applyThinkingLevel = useCallback(
+    async (sessionKey: string, level: ThinkingLevel) => {
+      if (!sessionKey) return
+      setThinkingLevelInMeta(sessionKey, level)
+      setThinkingLevel(level)
+      await wsClient.updateSessionContext(sessionKey, thinkingLevelContext(level))
+    },
+    [setThinkingLevel],
+  )
+
+  const setCollabPhaseForSession = useCallback(
+    async (sessionKey: string, phase: 'planning' | 'executing' | 'idle') => {
+      const api = await getApi()
+      await api.chatUpdateContext(sessionKey, { collab_phase: phase })
+      const threadId = await wsClient.ensureChatThread(sessionKey)
+      if (!threadId) return
+      if (phase === 'idle') {
+        await wsClient.putThreadCollabState(threadId, { collab_phase: 'idle', bound_task_id: null })
+        return
+      }
+      await wsClient.putThreadCollabState(threadId, { collab_phase: phase })
+    },
+    [],
+  )
+
+  const setSessionModeAndApply = useCallback(
+    async (mode: SessionMode) => {
+      const effectiveMode: SessionMode = 'agent'
+      if (effectiveMode === sessionMode && mode !== 'plan' && mode !== 'ask') return
+      setSessionMode(effectiveMode)
+      const key = sessionRef.current || selectedSessionKey
+      if (!key) {
+        toast(`已切换为：${modeLabel(effectiveMode, dynamicModes || DEFAULT_SESSION_MODES)}`, 'success')
+        return
+      }
+      setSessionModeInMeta(key, effectiveMode)
+      try {
+        await applySessionModePreset(key, effectiveMode)
+        toast(`已切换为：${modeLabel(effectiveMode, dynamicModes || DEFAULT_SESSION_MODES)}`, 'success')
+      } catch (e) {
+        toast(`切换模式失败: ${String((e as Error)?.message || e)}`, 'error')
+      }
+    },
+    [
+      sessionMode,
+      setSessionMode,
+      sessionRef,
+      selectedSessionKey,
+      dynamicModes,
+      applySessionModePreset,
+    ],
+  )
+
+  return {
+    reconcileCollabWithMode,
+    applySessionModePreset,
+    applyThinkingLevel,
+    applyCollabServerPatch,
+    setCollabPhaseForSession,
+    setSessionModeAndApply,
+  }
+}

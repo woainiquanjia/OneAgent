@@ -1,0 +1,251 @@
+EvoFlow
+=======
+
+Primary License
+---------------
+
+Except for Third-Party Components listed below, this project is licensed under
+the PolyForm Noncommercial License 1.0.0. See the LICENSE file in the
+repository root.
+
+Copyright (c) 2026 景银泰 (EvovexAI). All rights reserved.
+
+Commercial licensing: cloud@evovexai.com
+
+Third-Party and Upstream Components
+-----------------------------------
+
+Portions of this project are derived from or inspired by DeerFlow
+(https://github.com/bytedance/deer-flow), which is licensed under the MIT
+License. The following copyright notice applies to those portions:
+
+    Copyright (c) 2025 Bytedance Ltd. and/or its affiliates
+    Copyright (c) 2025-2026 DeerFlow Authors
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the "Software"),
+    to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    and/or sell copies of the Software, and to permit persons to whom the
+    Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+A copy of the upstream DeerFlow MIT license is kept at licenses/deerflow-MIT.txt.
+
+Where DeerFlow MIT applies to specific files, those files may be used under MIT
+terms for those portions, in addition to any obligations under this project's
+primary LICENSE.
+
+ZCode (Apache License 2.0)
+----------------------------
+
+Portions of this project are vendored from or adapted from ZCode
+(https://github.com/zai-org/ZCode), Z.ai's coding agent harness. ZCode is
+licensed under the Apache License, Version 2.0. The following copyright notice
+applies to those portions:
+
+    Copyright 2026 Z.AI Co., Ltd
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+A copy of the Apache-2.0 license text is kept at licenses/zcode-APACHE-2.0.txt.
+
+Vendored / derived paths in this repository (subject to ZCode Apache-2.0 terms
+in addition to this project's primary license):
+
+* evopanel/src/zcode-ui/             (shared React UI, hooks, Zustand stores)
+* evopanel/src/zcode-shared/         (shared protocols, types, codecs)
+* evopanel/src/zcode-rpc/            (RPC framework and serialization)
+* evopanel/src/zcode-provider/       (provider common facilities)
+* evopanel/src/zcode-provider-node/  (provider Node implementation)
+* evopanel/src/zcode-services/       (business services and persistence)
+* evopanel/src/zcode-model-option-map/ (model option map)
+* evopanel/vendor/zcode-cua/         (Computer-Use API-compatible placeholder)
+
+Per Apache-2.0 §4(b), files in those paths are EvoFlow-modified copies of
+upstream ZCode sources; significant edits are tracked in the EvoFlow git
+history. A generated vendor manifest is kept at
+evopanel/scripts/zcode-vendor-manifest.json (source revision pinned).
+
+The Apache-2.0 license applies only to those ZCode-derived portions
+identified above. It does **not** change this repository's primary
+PolyForm Noncommercial 1.0.0 license for the rest of EvoFlow, and it does
+not grant any party the right to use the Z.AI trademarks.
+
+Z.ai / ZCode official plugins (installer bundle)
+------------------------------------------------
+
+EvoFlow desktop installers may ship a curated set of official plugins under
+``evoflow/plugins/bundled_official`` (built from
+``backend/packaging/official-plugins-bundle``, which is populated at build time
+and is not committed as binary blobs). Those plugins are Z.ai (ZCode) product
+artifacts redistributed with the installer so the in-app marketplace is usable
+offline on first launch.
+
+Typical plugin ids and stated licenses (from each plugin's ``plugin.json``;
+verify against the packaged copy):
+
+* browser-use, computer-use, node-repl-host, plugin-creator, skill-creator — MIT
+* documents, pdf, presentations, spreadsheets, image-search — Apache-2.0
+
+Publisher metadata in those manifests identifies Z.ai. Redistribution here is
+for EvoFlow product packaging only; it does **not** grant trademark rights in
+Z.AI / ZCode names or logos, and it does not change this repository's primary
+license for non-plugin portions of EvoFlow. If you redistribute installers,
+retain this notice and the license texts shipped inside each plugin package.
+
+Bundled document skills note
+----------------------------
+
+Anthropic-branded Agent Skills previously shipped under skills/public/{pdf,docx,pptx,xlsx}
+are NOT included in this repository. Those materials are proprietary to Anthropic, PBC and
+may not be redistributed. For PDF/Office workflows use first-party alternatives such as
+skills/public/pdfkit-py and skills/public/md2word, or install third-party skills from
+SkillHub subject to each skill's own license.
+
+The following skills remain in-tree under Apache License 2.0 terms (see each skill's
+LICENSE.txt where present). They are derived from or aligned with Anthropic Agent Skills
+materials; copyright notices in those LICENSE files apply to those portions:
+
+* skills/public/canvas-design/ (includes OFL fonts under canvas-fonts/*-OFL.txt)
+* skills/public/frontend-design/
+* skills/public/skill-creator/
+
+Do not vendor third-party documentation (for example Anthropic platform docs) into this
+repository; link to upstream docs instead.
+
+Additional third-party notices in-tree include
+skills/public/talking-head-recut/NOTICE.md.
+
+Optional runtime animation library (not vendored)
+-------------------------------------------------
+
+Some video skills (talking-head-recut, music-to-video) may instruct users or
+templates to load GSAP (GreenSock) from a CDN or a locally fetched copy.
+GSAP is subject to GreenSock's own license (https://gsap.com/standard-license)
+and is **not** redistributed as part of EvoFlow. Obtain and use it under terms
+that apply to you.
+
+CDPR / Cyberpunk fan-kit materials previously referenced by embedded-captions
+are **not** included in this repository.
+
+Liquid glass theme (MIT)
+------------------------
+
+`evopanel/vendor/liquid-glass-theme/` contains build-input sources adapted from
+https://github.com/Rainpomelo/deepseek-harness-liquid-glass-theme (MIT).
+See that folder’s LICENSE. Runtime UI uses EvoFlow’s `evopanel/src/lib/liquid-glass/`
+modules generated/adapted from those sources — not the upstream DeepSeek/DSH package
+identity.
+
+
+Projects referenced for design / architecture inspiration
+---------------------------------------------------------
+
+EvoFlow is an independent product. During development we also studied (and in
+places adapted ideas from) the following open-source agent projects. Linking
+them here is attribution and thanks — it does **not** mean EvoFlow is a fork
+of any of them, and it does **not** change this repository's primary license.
+
+* ZCode (Z.AI Co., Ltd.)
+  https://github.com/zai-org/ZCode
+  Areas that were vendored or substantially adapted into EvoFlow are listed
+  in the "ZCode (Apache License 2.0)" section above. Beyond those vendored
+  portions, EvoFlow also reused ZCode's design notes (e.g. DESIGN.md) and
+  the v4 protocol / projection layout as starting points for EvoFlow's own
+  shell task board and chat panes. Some paths retain upstream-oriented
+  naming (the `zcode-*` workspace folders) for traceability; see file
+  headers and scripts/zcode-vendor-manifest.json where present.
+
+* Hermes Agent (Nous Research)
+  https://github.com/NousResearch/hermes-agent
+  https://hermes-agent.nousresearch.com
+  (community nickname in Chinese: 爱马仕)
+  Areas we looked at include gateway / IM channels, skills, memory plugins,
+  and community-ops surface. Some memory-related paths under
+  ``backend/packages/harness/evoflow/agents/memory_plugins/memory_port/``
+  retain upstream-oriented naming; see file headers where present.
+
+* OpenClaw
+  https://github.com/openclaw/openclaw
+  https://openclaw.ai
+  (community nickname in Chinese: 小龙虾)
+  Areas we looked at include multi-channel personal assistants, skills
+  packaging, and gateway-style control-plane patterns.
+
+* OpenAI Codex (CLI / agent tooling)
+  https://github.com/openai/codex
+  Areas we looked at include coding-agent UX, sandbox helpers, and local
+  agent-loop patterns.
+
+* Pipecat (Daily)
+  https://github.com/pipecat-ai/pipecat
+  BSD 2-Clause License — see licenses/pipecat-BSD-2-Clause.txt.
+  EvoFlow's Xiaomi (小V) realtime voice path depends on ``pipecat-ai``
+  (Pipeline / VAD / UserTurn / TTSService / AudioContextManager, etc.)
+  under ``backend/app/gateway/speech/``. We also studied Pipecat's frame
+  pipeline, interruption, and latency-observer patterns when designing
+  that voice session. Attribution here is thanks and license notice; it
+  does **not** change this repository's primary PolyForm Noncommercial
+  license for EvoFlow-authored code.
+
+Other runtime / UI foundations are listed in the README acknowledgements
+(LangGraph, LangChain, MCP, Tauri, etc.).
+
+If an attribution is missing or a similarity needs a clearer notice, contact
+cloud@evovexai.com or open a GitHub Issue; we will review and update this file.
+
+Optional Runtime Dependencies (npm, not vendored)
+-------------------------------------------------
+
+Obsidian Knowledge Vault integration has been removed from this repository.
+
+Vendor brand icons (settings / models UI)
+-----------------------------------------
+
+Selected SVG marks under ``evopanel/public/icons/`` (OpenAI, Anthropic, DeepSeek,
+Google, NVIDIA, Ollama, Zhipu, MiniMax, Moonshot, Volcengine, Alibaba Cloud,
+SiliconCloud, …) are adapted from ``@lobehub/icons-static-svg``
+(https://github.com/lobehub/lobe-icons), licensed under the MIT License:
+
+    Copyright (c) LobeHub <i@lobehub.com>
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+Brand names and logos remain trademarks of their respective owners; EvoFlow
+uses them only for product identification in the UI.
+
+Trademarks
+----------
+
+The names "EvoFlow", "EvoPanel", and "EvovexAI", and associated logos are
+brand names of the copyright holder (景银泰 / EvovexAI); they are not
+registered trademarks. Use of these names requires separate permission.

@@ -1,0 +1,42 @@
+[
+  {
+    "model": "gpt-6.1-sol",
+    "success": true,
+    "reply": "OK"
+  },
+  {
+    "model": "gpt-6-astra",
+    "success": true,
+    "reply": "OK"
+  },
+  {
+    "model": "gpt-6.1-terra",
+    "success": true,
+    "reply": "OK"
+  },
+  {
+    "model": "gpt-6-sol",
+    "success": true,
+    "reply": "OK"
+  },
+  {
+    "model": "gpt-6-luna",
+    "success": true,
+    "reply": "OK"
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "success": true,
+    "reply": "OK"
+  },
+  {
+    "model": "gpt-5.6-terra",
+    "success": true,
+    "reply": "OK"
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "success": true,
+    "reply": "OK"
+  }
+]

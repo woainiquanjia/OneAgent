@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-config-schema/schema.json",
+  "productName": "OneAgent",
+  "version": "1.3.6",
+  "identifier": "com.local.aigant",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:1521",
+    "beforeDevCommand": "npm run dev -- --host 127.0.0.1 --port 1521 --strictPort",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "OneAgent",
+        "width": 1440,
+        "height": 810,
+        "minWidth": 960,
+        "minHeight": 540,
+        "decorations": false,
+        "resizable": true,
+        "backgroundColor": "#05040f",
+        "additionalBrowserArgs": "--use-fake-ui-for-media-stream --enable-features=MediaSession --autoplay-policy=no-user-gesture-required"
+      }
+    ],
+    "withGlobalTauri": true,
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": [
+            "$HOME/**",
+            "$HOME/**/*",
+            "$DOCUMENT/**",
+            "$DOCUMENT/**/*",
+            "$DESKTOP/**",
+            "$DESKTOP/**/*",
+            "$DOWNLOAD/**",
+            "$DOWNLOAD/**/*",
+            "**",
+            "**/*"
+          ],
+          "requireLiteralLeadingDot": false
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": "v1Compatible",
+    "publisher": "EvovexAI",
+    "copyright": "Copyright © 2024-2026 EvovexAI. All rights reserved.",
+    "category": "DeveloperTool",
+    "shortDescription": "OneAgent — AI Agent Orchestration Desktop",
+    "longDescription": "OneAgent is a super agent orchestration framework powered by EvovexAI, featuring a visual management desktop panel built with Tauri v2.",
+    "licenseFile": "windows/installer-license.txt",
+    "resources": [
+      "binaries/evoflow-gateway",
+      "windows/install-data.ps1",
+      "windows/uninstall-data.ps1",
+      "../kws-sidecar",
+      "../public/kws"
+    ],
+    "targets": [
+      "nsis",
+      "dmg",
+      "appimage",
+      "deb"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "languages": [
+          "SimpChinese",
+          "English"
+        ],
+        "displayLanguageSelector": true,
+        "template": "windows/installer.nsi",
+        "installerHooks": "windows/installer-hooks.nsh"
+      }
+    }
+  },
+  "plugins": {
+    "shell": {
+      "open": "((mailto:\\w+)|(tel:\\w+)|(https?://\\w+)|(obsidian://\\w+)).+|file:///.+"
+    },
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IERFOUQxRDI2MENGRUU0ODEKUldTQjVQNE1KaDJkM25Na3RLMjVualJiMUdPdVlENHQ1SE83YmQzQzZhcGNxRXgzaW9uanlYd3oK",
+      "endpoints": [
+        "https://gitee.com/evovexai/EvoFlow/raw/main/update/latest.json",
+        "https://cdn.jsdelivr.net/gh/EvovexAI/EvoFlow@main/update/latest.json",
+        "https://raw.githubusercontent.com/EvovexAI/EvoFlow/main/update/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

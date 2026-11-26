@@ -1,0 +1,498 @@
+/* Enterprise AI Workspace design tokens
+ * Chrome #E8EDF2 · Content #FFFFFF · Text #202124
+ * Brand #635BFF — primary actions / selected / running only
+ */
+:root, [data-theme="light"] {
+  /* Semantic aliases (Enterprise Workspace) */
+  --bg-app: #e8edf2;
+  --bg-surface: #ffffff;
+  --bg-hover: #dde3ea;
+  --bg-active: #d5dde6;
+  --border-default: #e6e8ec;
+  --border-subtle: #ecedef;
+  --brand-primary: var(--accent);
+
+  /* Legacy surface aliases — primary = 白内容面；app/chrome = 冷灰蓝外框 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f6f8;
+  --bg-tertiary: #ebeef2;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f4f5f7;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(32, 33, 36, 0.03);
+  --bg-glass-hover: rgba(32, 33, 36, 0.06);
+
+  --border-primary: #e6e8ec;
+  --border-secondary: #ecedef;
+  --border-focus: rgba(99, 91, 255, 0.2);
+  --border: var(--border-primary);
+  --border-color: var(--border-primary);
+
+  --text-primary: #202124;
+  --text-secondary: #656b73;
+  --text-tertiary: #9297a0;
+  --text-inverse: #ffffff;
+  /* Markdown 正文链接色：此前从未定义，streamdown.css 只能用 fallback #2563eb，
+   * 深色模式下深蓝压深底几乎不可读。这里显式给出两套主题值。 */
+  --text-link: #2563eb;
+  --text-link-hover: #1d4ed8;
+
+  --accent: #635bff;
+  --accent-hover: #534bef;
+  --accent-muted: rgba(99, 91, 255, 0.08);
+  /* 缺失 token：聊天底部 mode 菜单（含「完全访问」）active 项引用 --accent-soft，
+     此前未定义只能用 fallback（不随主题）；指向 --accent-muted 随浅/深自动变化 */
+  --accent-soft: var(--accent-muted);
+  --accent-secondary: #635bff;
+
+  --brand-blue: var(--accent);
+  --brand-purple: var(--accent);
+
+  --success: #26875a;
+  --success-muted: rgba(38, 135, 90, 0.1);
+  --warning: #b7791f;
+  --warning-muted: rgba(183, 121, 31, 0.1);
+  --error: #c94a4a;
+  --error-muted: rgba(201, 74, 74, 0.1);
+  --danger: #c94a4a;
+  --info: #635bff;
+  --info-muted: rgba(99, 91, 255, 0.1);
+
+  --shadow-sm: 0 1px 2px rgba(32, 33, 36, 0.04);
+  --shadow-md: 0 4px 12px rgba(32, 33, 36, 0.06);
+  --shadow-lg: 0 8px 24px rgba(32, 33, 36, 0.08);
+  /* No purple glow — calm enterprise elevation */
+  --shadow-glow: 0 2px 8px rgba(32, 33, 36, 0.08);
+
+  --code-block-bg: transparent;
+  --code-block-border: #e6e8ec;
+  --code-block-accent: rgba(99, 91, 255, 0.45);
+  --code-block-fg: var(--text-primary);
+  --code-inline-bg: #f3f3f6;
+  --code-inline-fg: #5b54d6;
+  --hl-keyword: #5b54d6;
+  --hl-string: #26875a;
+  --hl-comment: #9297a0;
+  --hl-number: #c2410c;
+  --hl-func: #635bff;
+  --hl-type: #b7791f;
+
+  /* Apple Reminders-like: cool chrome frame, pure white floating sheet */
+  --chrome-bg: #f8f8f8;
+  --color-background: #f8f8f8;
+  --color-panel: #ffffff;
+  --color-header: #ffffff;
+  --color-sidebar: #f0f0f0;
+  --color-border: rgba(13, 13, 13, 0.1);
+  --color-hover: rgba(13, 13, 13, 0.05);
+  --color-selected: rgba(13, 13, 13, 0.05);
+  --color-surface: rgba(13, 13, 13, 0.03);
+  --chat-canvas: #ffffff;
+  --page-canvas: #ffffff;
+  --chat-sheet-radius: 16px;
+  --chat-sheet-gap: 8px;
+  --page-sheet-gap: 8px;
+  --page-sheet-radius: 16px;
+  --chat-ai-fg: #1d1d1f;
+  --chat-ai-muted: #86868b;
+  --chat-user-bubble: #f2f4f7;
+  --chat-user-fg: #1d1d1f;
+  --chat-user-border: rgba(0, 0, 0, 0.04);
+  --chat-code-inline-bg: #ececec;
+  --chat-code-inline-fg: #353535;
+
+  /* === EF 轨迹角色色（按角色分配固定色相，禁止混用）=== */
+  /* user蓝 · assistant青 · reasoning紫 · tool-call琥珀 · tool-result天蓝 */
+  --ef-color-trajectory-user:        #2563eb;
+  --ef-color-trajectory-assistant:   #0f766e;
+  --ef-color-trajectory-reasoning:  #7c3aed;
+  --ef-color-trajectory-tool-call:   #d97706;
+  --ef-color-trajectory-tool-result: #0284c7;
+
+  /* === EF 语义状态色（浅色基准）=== */
+  --ef-color-success:      #26875a;
+  --ef-color-success-muted: rgba(38, 135, 90, 0.1);
+  --ef-color-warning:      #b7791f;
+  --ef-color-warning-muted: rgba(183, 121, 31, 0.1);
+  --ef-color-error:        #c94a4a;
+  --ef-color-error-muted:  rgba(201, 74, 74, 0.1);
+  --ef-color-danger:       #c94a4a;
+  --ef-color-info:         var(--accent);
+  --ef-color-info-muted:   rgba(99, 91, 255, 0.1);
+
+  /* 旧名 alias（向后兼容，逐步迁移） */
+  --success:      var(--ef-color-success);
+  --success-muted: var(--ef-color-success-muted);
+  --warning:      var(--ef-color-warning);
+  --warning-muted: var(--ef-color-warning-muted);
+  --error:        var(--ef-color-error);
+  --error-muted:  var(--ef-color-error-muted);
+  --danger:       var(--ef-color-danger);
+  --info:         var(--ef-color-info);
+  --info-muted:   var(--ef-color-info-muted);
+
+  /* === EF 工作流因果图（浅色）=== */
+  --ef-color-workflow-rule:         color-mix(in oklab, #000 5.5%, transparent);
+  --ef-color-workflow-trace:        color-mix(in oklab, #000 30%, transparent);
+  --ef-color-workflow-trace-strong:  color-mix(in oklab, #000 55%, transparent);
+
+  /* === EF Toast / Tooltip（浅色）=== */
+  --ef-color-toast:       #ffffff;
+  --ef-color-tooltip:     #1e1e1e;
+  --ef-color-tooltip-fg:  #e8e8ea;
+  --ef-color-tooltip-tag: rgba(99, 91, 255, 0.15);
+
+  /* === EF 等待确认态（统一绿色，禁止用 --success 冒充）=== */
+  /* 等待徽章（AskUserQuestion / 权限 / ExitPlanMode）统一绿色确认态 */
+  --ef-color-confirmation:      var(--ef-color-success);
+  --ef-color-confirmation-muted: var(--ef-color-success-muted);
+
+  /* === EF 找高亮 === */
+  --ef-color-find-highlight:       #fde68a;
+  --ef-color-find-highlight-active: #facc15;
+
+  /* === EF Diff 语义色 === */
+  --ef-color-diff-added:      #16a34a;
+  --ef-color-diff-added-bg:   rgba(22, 163, 74, 0.1);
+  --ef-color-diff-removed:     #dc2626;
+  --ef-color-diff-removed-bg:  rgba(220, 38, 38, 0.1);
+}
+
+/* Dark: 中性炭灰（对齐 VS Code #1e1e1e，去掉 slate 蓝灰）
+ * 层级：app 底 #1c1c1c → 面板 #242424 → 卡片 #2a2a2a → 浮层 #303030
+ * 边线一律白透明度，不再用灰阶描边 */
+[data-theme="dark"] {
+  --bg-app: #1c1c1c;
+  --bg-surface: #242424;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(255, 255, 255, 0.1);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --brand-primary: #7b74ff;
+
+  --brand-blue: #7b74ff;
+  --brand-purple: #7b74ff;
+
+  --bg-primary: #1c1c1c;
+  --bg-secondary: #242424;
+  --bg-tertiary: #2c2c2c;
+  --bg-card: #2a2a2a;
+  --bg-card-hover: #333333;
+  --bg-elevated: #303030;
+  --bg-glass: rgba(255, 255, 255, 0.05);
+  --bg-glass-hover: rgba(255, 255, 255, 0.08);
+
+  --border-primary: rgba(255, 255, 255, 0.11);
+  --border-secondary: rgba(255, 255, 255, 0.07);
+  --border-focus: rgba(123, 116, 255, 0.35);
+  --border: var(--border-primary);
+  --border-color: var(--border-primary);
+
+  /* 侧栏 shell 活动态：深色下禁止浅紫底，改为 accent 透明度叠层 */
+  --shell-brand-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --shell-brand-softer: color-mix(in srgb, var(--accent) 9%, transparent);
+
+  /* AI 回复排版增强（暗色对应值） */
+  --code-inline-bg: rgba(255, 255, 255, 0.09);
+  --chat-table-head-bg: rgba(255, 255, 255, 0.06);
+  --chat-table-stripe: rgba(255, 255, 255, 0.04);
+
+  --text-primary: #ececec;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #8a8a8a;
+  --text-inverse: #1c1c1c;
+  --text-link: #60a5fa;
+  --text-link-hover: #93c5fd;
+
+  --accent: #7b74ff;
+  --accent-hover: #958fff;
+  --accent-muted: rgba(123, 116, 255, 0.16);
+  --accent-secondary: #7b74ff;
+
+  --success: #3d9b6c;
+  --success-muted: rgba(61, 155, 108, 0.15);
+  --warning: #d4a017;
+  --warning-muted: rgba(212, 160, 23, 0.15);
+  --error: #d46464;
+  --error-muted: rgba(212, 100, 100, 0.15);
+  --danger: #d46464;
+  --info: #7b74ff;
+  --info-muted: rgba(123, 116, 255, 0.15);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.56);
+  --shadow-glow: 0 2px 8px rgba(0, 0, 0, 0.5);
+
+  --code-block-bg: transparent;
+  --code-block-border: rgba(255, 255, 255, 0.1);
+  --code-block-accent: rgba(123, 116, 255, 0.55);
+  --code-block-fg: var(--text-primary);
+  --code-inline-bg: rgba(255, 255, 255, 0.06);
+  --code-inline-fg: #a8a0ff;
+  --hl-keyword: #c4b5fd;
+  --hl-string: #86efac;
+  --hl-comment: #71717a;
+  --hl-number: #fdba74;
+  --hl-func: #a5b4fc;
+  --hl-type: #fcd34d;
+
+  /* Dark theme: 中性炭灰 chrome + 分层画布 */
+  --chrome-bg: #1c1c1c;
+  --color-background: #1c1c1c;
+  --color-panel: #242424;
+  --color-header: #242424;
+  --color-sidebar: #1c1c1c;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-hover: rgba(255, 255, 255, 0.06);
+  --color-selected: rgba(255, 255, 255, 0.11);
+  --color-surface: rgba(255, 255, 255, 0.06);
+  --chat-canvas: #1e1e1e;
+  --page-canvas: #1e1e1e;
+  --page-sheet-gap: 8px;
+  --page-sheet-radius: 16px;
+  --chat-ai-fg: #ececec;
+  --chat-ai-muted: #9a9a9a;
+  --chat-user-bubble: #333333;
+  --chat-user-fg: #ececec;
+  --chat-user-border: rgba(255, 255, 255, 0.09);
+  --chat-code-inline-bg: rgba(255, 255, 255, 0.08);
+  --chat-code-inline-fg: #d6d6d6;
+
+  /* === EF 轨迹角色色（深色）=== */
+  /* 轨迹角色保持同色相，明度随主题自动适配 */
+
+  /* === EF 语义状态色（深色）=== */
+  --ef-color-success:      #3d9b6c;
+  --ef-color-success-muted: rgba(61, 155, 108, 0.15);
+  --ef-color-warning:      #d4a017;
+  --ef-color-warning-muted: rgba(212, 160, 23, 0.15);
+  --ef-color-error:        #d46464;
+  --ef-color-error-muted:  rgba(212, 100, 100, 0.15);
+  --ef-color-danger:       #d46464;
+  --ef-color-info:         #7b74ff;
+  --ef-color-info-muted:   rgba(123, 116, 255, 0.15);
+
+  /* 旧名 alias（深色覆盖） */
+  --success:      var(--ef-color-success);
+  --success-muted: var(--ef-color-success-muted);
+  --warning:      var(--ef-color-warning);
+  --warning-muted: var(--ef-color-warning-muted);
+  --error:       var(--ef-color-error);
+  --error-muted:  var(--ef-color-error-muted);
+  --danger:       var(--ef-color-danger);
+  --info:         var(--ef-color-info);
+  --info-muted:   var(--ef-color-info-muted);
+
+  /* === EF Toast / Tooltip（深色）=== */
+  --ef-color-toast:       #2a3240;
+  --ef-color-tooltip:     #e8e8ea;
+  --ef-color-tooltip-fg:  #1e1e1e;
+  --ef-color-tooltip-tag: rgba(123, 116, 255, 0.25);
+
+  /* === EF 工作流因果图（深色）=== */
+  --ef-color-workflow-rule:        color-mix(in oklab, #fff 5.5%, transparent);
+  --ef-color-workflow-trace:       color-mix(in oklab, #fff 30%, transparent);
+  --ef-color-workflow-trace-strong: color-mix(in oklab, #fff 55%, transparent);
+
+  /* === EF Diff 语义色（深色）=== */
+  --ef-color-diff-added:      #4ade80;
+  --ef-color-diff-added-bg:   rgba(74, 222, 128, 0.12);
+  --ef-color-diff-removed:    #f87171;
+  --ef-color-diff-removed-bg: rgba(248, 113, 113, 0.12);
+}
+
+/* ============================================================
+ * 字号体系（两套并存，迁移期）
+   *
+   * [旧] --font-size-* / --chat-font-size-* / --chat-tier-*
+   *       历史值，视觉基线。迁移完成前保持原值不动。
+   *
+   * [新] --ef-text-*  ← 单一派生基座，语义化命名
+   *       仅新增，不改旧值。用户调 --ef-font-size 时整套联动。
+   *       新代码一律用这套；旧代码按「就近替换」逐步迁移。
+   * ============================================================ */
+:root {
+  /* [新] EF 单一派生基座 */
+  --ef-font-size: 14px;          /* 用户可调基准（勿替换为 var()，会形成循环引用） */
+  --ef-text-2xs:  calc(var(--ef-font-size) - 5px);  /* 仅限图表轴标签/通道码 */
+  --ef-text-xs:    calc(var(--ef-font-size) - 4px);  /* tooltip快捷键、徽章、弱元数据 */
+  --ef-text-sm:    calc(var(--ef-font-size) - 2px);  /* 次级说明、tooltip正文、markdown行内代码 */
+  --ef-text-base:  var(--ef-font-size);              /* 界面正文、按钮、workspace标题 */
+  --ef-text-lg:    calc(var(--ef-font-size) + 2px);  /* h2/二级阅读标题 */
+  --ef-text-xl:    calc(var(--ef-font-size) + 4px);  /* h1/一级阅读标题 */
+  --ef-text-mobile-input-safe: 16px;  /* iOS 聚焦防缩放 */
+
+  /* [旧] Legacy 字号刻度 — 原值保留，勿改 */
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 14px;
+  --font-size-xl: 16px;
+  --font-size-2xl: 20px;
+  --chat-font-size-base: 14px;
+  --chat-font-size-xs: 11px;
+  --chat-font-size-sm: 12px;
+  --chat-font-size-md: 12px;
+  --chat-font-size-lg: 13px;
+  --chat-tier-body: var(--chat-font-size-base);
+  --chat-tier-meta: var(--chat-font-size-md);
+
+  --app-bg-image: none;
+  --app-bg-opacity: 0.35;   /* JS 动态覆盖，见 appearance-background.js */
+  --app-bg-veil: 0.65;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+
+  /* 圆角层级（按容器嵌套递减，首层固定 xl）
+   * 规则：布局区域→对话气泡/卡片/工具块→嵌套内容→控件
+   *        xl(12px) → lg(10px) → md(8px) → sm(6px)
+   * 仅限 2xl(14px)：主聊天输入壳、通知浮层、对话框壳、品牌图标背板 */
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   10px;
+  --radius-xl:   12px;
+  --radius-2xl:  14px;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+  --font-sans-chat: 'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --code-inline-bg: rgba(0, 0, 0, 0.055);
+  --chat-table-head-bg: rgba(0, 0, 0, 0.035);
+  --chat-table-stripe: rgba(0, 0, 0, 0.022);
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --transition-fast:   150ms ease-out;
+  --transition-normal: 180ms ease-out;
+  --transition-slow:   200ms ease-out;
+
+  /* 时长/缓动双轴令牌：新代码的 transition/animation 一律按
+     var(--dur-*) + var(--ease-*) 组合书写，避免全库 0.12s~1s 手写碎片化 */
+  --dur-fast:  140ms;  /* hover / 按压 / 焦点等微反馈 */
+  --dur-base:  200ms;  /* 常规控件状态过渡 */
+  --dur-panel: 300ms;  /* 面板 / 抽屉 / 大面积展开收起 */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);  /* 快起缓停，进出场默认 */
+  --ease-spring:   cubic-bezier(0.34, 1.3, 0.64, 1); /* 轻过冲，强调型反馈 */
+
+  /* 毛玻璃模糊半径分档：全库 backdrop-filter 只允许这五档（原 20 种取值收敛） */
+  --blur-xs: 4px;
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-lg: 20px;
+  --blur-xl: 32px;
+
+  /* 滚动条粗细分档：sm=密集小列表，默认=全站，lg=宽容器（颜色仍按面走 var） */
+  --sb-size-sm: 4px;
+  --sb-size: 6px;
+  --sb-size-lg: 8px;
+
+  /* 骨架屏节奏：全库 shimmer/pulse 统一周期，避免同屏两套骨架闪动节奏不一 */
+  --skeleton-dur: 1.4s;
+
+  --sidebar-width:      232px;
+  --sidebar-collapsed:    60px;
+  --header-height:       52px;
+  --content-max-width: 1320px;
+  --agent-panel-width:   340px;
+
+  /* === Shell sidebar shared tokens === */
+  --shell-item-h: 30px;
+  --shell-item-h-sm: 28px;
+  --shell-item-radius: 6px;
+  --shell-item-pad-x: 8px;
+  --shell-item-gap: 8px;
+  --shell-icon-size: 14px;
+  --shell-icon-stroke: 1.5;
+  --shell-font-size: 13px;
+  --shell-font-size-sm: 12px;
+  --shell-item-fw: 400;
+  --shell-item-fw-active: 500;
+  --shell-brand-soft: #ece9ff;
+  --shell-brand-softer: #f5f3ff;
+  --shell-hover: color-mix(in srgb, var(--text-primary, #202124) 6%, transparent);
+  --shell-active-bg: var(--shell-brand-soft);
+  --shell-active-fg: var(--accent, #635bff);
+  --shell-text: var(--text-secondary, #4a4f5a);
+  --shell-text-muted: var(--text-tertiary, #6f7682);
+
+  /* === Workspace file tree tokens (对齐 ZCode 一体化布局) === */
+  --tree-row-h:        28px;                  /* 行高固定 */
+  --tree-row-radius:   8px;                   /* rounded-lg */
+  --tree-row-gap:      6px;                   /* 行内三段间距 */
+  --tree-row-pad-x:    8px;                   /* 行左右内边距 */
+  --tree-row-pad-y:    4px;
+  --tree-indent-step:   12px;                  /* 每层缩进 0.75rem */
+  --tree-indent-base:  8px;                   /* 顶层最小左边距 */
+  --tree-font-size:    13px;
+  --tree-font-size-meta: 12px;
+  --tree-fg:           var(--text-primary, #202124);
+  --tree-fg-muted:     var(--text-tertiary, #9297a0);
+  --tree-fg-subtle:    var(--text-secondary, #656b73);
+  --tree-bg-hover:     color-mix(in srgb, var(--text-primary, #202124) 5%, transparent);
+  --tree-bg-active:    color-mix(in srgb, var(--text-primary, #202124) 8%, transparent);
+  --tree-bg-selected:  color-mix(in srgb, var(--accent, #635bff) 8%, transparent);
+  --tree-border-selected: var(--accent, #635bff);
+  --tree-icon-fg:      var(--text-tertiary, #9297a0);
+  --tree-icon-fg-dir:  var(--text-secondary, #656b73);
+  --tree-caret-size:   14px;
+  --tree-scroll-fade:  32px;                  /* 底部渐隐距离 */
+}
+
+/* ========== 浅色模式全局覆盖 ========== */
+/* 通用表单元素 - 使用 :root[data-theme] 选择器确保高优先级 */
+:root[data-theme="light"] .form-label {
+  color: #656b73 !important;
+}
+
+:root[data-theme="light"] .form-input {
+  background: var(--bg-input, var(--bg-primary, #ffffff)) !important;
+  color: var(--text-primary, #202124) !important;
+  border-color: var(--border-primary, #e6e8ec) !important;
+}
+
+:root[data-theme="light"] .form-hint {
+  color: #9297a0 !important;
+}
+
+:root[data-theme="light"] .form-group {
+  color: #202124 !important;
+}
+
+/* 通用模态框 */
+:root[data-theme="light"] .modal {
+  background: var(--bg-elevated, #f4f6f8) !important;
+  border-color: var(--border-primary, #e6e8ec) !important;
+}
+
+:root[data-theme="light"] .modal .modal-title {
+  color: #202124 !important;
+}
+
+/* 通用模态框操作栏 */
+:root[data-theme="light"] .modal-actions {
+  border-top: 1px solid #e6e8ec !important;
+  padding-top: 16px !important;
+  margin-top: 16px !important;
+}
+
+:root[data-theme="light"] .modal-actions .btn-secondary {
+  background: rgba(32, 33, 36, 0.03) !important;
+  border-color: #e6e8ec !important;
+  color: #656b73 !important;
+}
+
+:root[data-theme="light"] .modal-actions .btn-secondary:hover {
+  background: rgba(32, 33, 36, 0.06) !important;
+  color: #202124 !important;
+}
+
+:root[data-theme="light"] .modal-actions .btn-primary {
+  background: #635bff !important;
+  border-color: #635bff !important;
+  color: #ffffff !important;
+}

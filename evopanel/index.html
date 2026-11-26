@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OneAgent</title>
+  <link rel="icon" href="/icons/assistant.svg" type="image/svg+xml">
+  <style>
+    html,body { margin:0; min-height:100%; background:#202121; }
+    #boot-splash { position:fixed; inset:0; z-index:99990; display:grid; place-items:center; overflow:hidden; background:#071426; font-family:'Segoe UI','Microsoft YaHei',sans-serif; transition:opacity .35s ease,visibility .35s ease; }
+    #boot-splash.boot-splash--hide { opacity:0; visibility:hidden; pointer-events:none; }
+    .anime-stage { position:relative; width:min(100vw,177.78vh); aspect-ratio:16/9; overflow:hidden; animation:anime-arrive .7s ease-out both; }
+    .anime-art { display:block; width:100%; height:100%; object-fit:contain; }
+    .anime-loader { position:absolute; left:23.5%; top:76.3%; width:53%; height:18%; background:#0c2440; border:1px solid #64d4ff; box-shadow:0 0 22px #31b9ff55,inset 0 0 25px #1b7bb533; padding:1.2% 3%; box-sizing:border-box; color:#d7f4ff; display:flex; flex-direction:column; justify-content:center; gap:12px; }
+    .boot-retry { align-self:center; padding:6px 18px; border:1px solid #83b6d7; background:#122e48; color:#e8f6ff; cursor:pointer; border-radius:4px; }
+    .anime-loader:has(.boot-retry) { height:auto; min-height:18%; }
+    .anime-track { height:7px; border:1px solid #24679a; overflow:hidden; background:#07182c; flex-shrink:0; }
+    .anime-track span { display:block; width:35%; height:100%; background:linear-gradient(90deg,transparent,#28bfff,#dbfaff); animation:anime-load 1.8s linear infinite; }
+    .anime-caption { display:block; text-align:center; letter-spacing:3px; font-size:clamp(11px,1.4vw,23px); }
+    .anime-loader small { font-size:clamp(9px,.8vw,13px); text-align:center; color:#83b6d7; }
+    .anime-glow { position:absolute; inset:0; pointer-events:none; background:linear-gradient(110deg,transparent 40%,#87d9ff26 50%,transparent 60%); animation:anime-scan 5s ease-in-out infinite; }
+    .core-energy { position:absolute; width:20%; aspect-ratio:1; left:40%; top:18%; border-radius:50%; background:radial-gradient(circle,#d8faff66,transparent 65%); mix-blend-mode:screen; pointer-events:none; animation:core-breathe 3s ease-in-out infinite; }
+    .anime-spark { position:absolute; width:4px;height:4px; background:#c2f2ff; border-radius:50%; box-shadow:0 0 10px #3dc8ff; animation:core-particle 4s linear infinite; pointer-events:none; }
+    .anime-spark.a { left:42%;top:50%; } .anime-spark.b { right:42%;top:46%;animation-delay:1.3s; }
+    @keyframes anime-arrive { from { opacity:0; transform:scale(1.025); } to { opacity:1; transform:none; } }
+    @keyframes anime-load { from { transform:translateX(-110%); } to { transform:translateX(390%); } }
+    @keyframes anime-scan { 0%,20% { transform:translateX(-100%); } 90%,100% { transform:translateX(100%); } }
+    @keyframes core-breathe { 50% { opacity:.35; transform:scale(1.18); } }
+    @keyframes core-particle { from { opacity:0;transform:translateY(0); } 30% {opacity:1;} to {opacity:0;transform:translateY(-90px);} }
+    @media(max-width:600px) { .anime-loader { gap:4px; padding:4px 10px; }.anime-loader small { display:none; }.anime-caption { letter-spacing:0; } }
+    @media(prefers-reduced-motion:reduce) { #boot-splash * { animation:none!important; } #boot-splash { transition:none; } .anime-glow { display:none; } }
+  </style>
+<link rel="stylesheet" href="/oneagnt-lighthouse-final.css?v=20261123-reasoning-layout" />
+<link rel="stylesheet" href="/oneagnt-card-motion.css?v=20261118-4" />
+<link rel="stylesheet" href="/oneagent-boot.css?v=4" />
+</head>
+<body>
+  <div id="boot-splash" data-state="loading" role="status" aria-live="polite" aria-label="OneAgent 正在打开工作空间">
+    <div class="anime-stage">
+      <img class="anime-art" src="/images/oneagent-lighthouse-boot.png" alt="OneAgent 灯塔启动界面" fetchpriority="high" />
+      <div class="boot-scan" aria-hidden="true"></div><div class="boot-ring" aria-hidden="true"></div><div class="anime-glow" aria-hidden="true"></div>
+      <div class="core-energy" aria-hidden="true"></div><span class="anime-spark a" aria-hidden="true"></span><span class="anime-spark b" aria-hidden="true"></span>
+      <div class="anime-loader">
+        <strong class="boot-percent" aria-live="polite">0%</strong>
+        <span class="anime-caption">正在连接本地服务…</span>
+        <div class="anime-track" role="progressbar" aria-label="启动模块完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <div class="boot-module-list" aria-label="启动模块">
+          <span data-state="loading">◌ 本地服务</span>
+          <span data-state="waiting">○ 字体</span>
+          <span data-state="waiting">○ 技能</span>
+          <span data-state="waiting">○ 插件</span>
+          <span data-state="waiting">○ 当前页面</span>
+          <span data-state="waiting">○ 界面图片</span>
+        </div>
+        <small>ONEAGENT · 正在准备，请稍候</small>
+      </div>
+    </div>
+  </div>
+  <div id="app">
+    <aside id="app-shell-aside" aria-label="主导航"></aside>
+    <div id="main-col">
+      <div id="update-banner" class="update-banner update-banner-hidden"></div>
+      <div id="gw-banner" class="gw-banner gw-banner-hidden"></div>
+      <!-- 独立于 #content：路由切换时隐藏而不卸载 ChatApp，保持 SSE 与对话状态 -->
+      <div id="chat-persistent-host" hidden></div>
+      <main id="content"></main>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+  <!-- 与真实首屏加载事件共用进度；由 Vite 一并打包，发布版不引用源码路径。 -->
+<script type="module" src="/src/boot/splash-progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* OneAgent shared card motion. Explicit surfaces only: never transform canvas nodes or editors. */
+@keyframes oa-card-arrive {from {opacity:0;translate:0 10px;}to {opacity:1;translate:0 0;}}
+@keyframes oa-scan {0%,65% {transform:translateX(-130%);opacity:0;}70% {opacity:.35;}100% {transform:translateX(230%);opacity:0;}}
+@keyframes oa-wave {0%,100% {opacity:.6;scale:1 .82;}50% {opacity:1;scale:1 1;}}
+@keyframes oa-border-signal {0%,100% {border-color:#625b4b;}50% {border-color:#d49d50;}}
+@media (prefers-reduced-motion:no-preference) {
+html body :is(#app,.react-chat-modal-overlay) :is(.evo-home-card,.evo-home-kpi,.evo-home-composer,.lighthouse-lower>section,.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-context-rail>section,.oneagnt-commander,.oneagnt-employee-row,.model-card,.skill-card,.app-card,.role-card,.pro-role-card,.pro-approval-card,.hire-agent-card,.role-detail-card,.stat-card,.ac-stat-card,.ac-io-card,.im-card,.td-card,.td-aside-card,.ko-insight-card,.ko-rail-card,.ko-chunk-card,.ko-catalog-bind__card,.kb-settings-card,.shell-roster-tile,.wf-howto-card,.wf-empty-template-card,.react-chat-picker-card,.react-chat-subtask-card,.react-chat-current-task-card,.react-chat-clarify-card,.react-chat-image-preview-card,.rv-launcher-agent-card,.subtask-execution-drawer-card,.sandbox-blocked-card,.tool-approval-panel) {
+ animation:oa-card-arrive .38s cubic-bezier(.2,.7,.2,1) backwards;
+ transition:translate .2s ease, border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+html body :is(#app,.react-chat-modal-overlay) :is(.evo-home-card,.evo-home-kpi,.evo-home-composer,.lighthouse-lower>section,.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-context-rail>section,.oneagnt-commander,.oneagnt-employee-row,.model-card,.skill-card,.app-card,.role-card,.pro-role-card,.pro-approval-card,.hire-agent-card,.role-detail-card,.stat-card,.ac-stat-card,.ac-io-card,.im-card,.td-card,.td-aside-card,.ko-insight-card,.ko-rail-card,.ko-chunk-card,.ko-catalog-bind__card,.kb-settings-card,.shell-roster-tile,.wf-howto-card,.wf-empty-template-card,.react-chat-picker-card,.react-chat-subtask-card,.react-chat-current-task-card,.react-chat-clarify-card,.react-chat-image-preview-card,.rv-launcher-agent-card,.subtask-execution-drawer-card,.sandbox-blocked-card,.tool-approval-panel):nth-child(3n+2) {animation-delay:45ms;}
+html body :is(#app,.react-chat-modal-overlay) :is(.evo-home-card,.evo-home-kpi,.evo-home-composer,.lighthouse-lower>section,.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-context-rail>section,.oneagnt-commander,.oneagnt-employee-row,.model-card,.skill-card,.app-card,.role-card,.pro-role-card,.pro-approval-card,.hire-agent-card,.role-detail-card,.stat-card,.ac-stat-card,.ac-io-card,.im-card,.td-card,.td-aside-card,.ko-insight-card,.ko-rail-card,.ko-chunk-card,.ko-catalog-bind__card,.kb-settings-card,.shell-roster-tile,.wf-howto-card,.wf-empty-template-card,.react-chat-picker-card,.react-chat-subtask-card,.react-chat-current-task-card,.react-chat-clarify-card,.react-chat-image-preview-card,.rv-launcher-agent-card,.subtask-execution-drawer-card,.sandbox-blocked-card,.tool-approval-panel):nth-child(3n) {animation-delay:90ms;}
+html body :is(#app,.react-chat-modal-overlay) :is(.evo-home-card,.evo-home-kpi,.evo-home-composer,.lighthouse-lower>section,.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-context-rail>section,.oneagnt-commander,.oneagnt-employee-row,.model-card,.skill-card,.app-card,.role-card,.pro-role-card,.pro-approval-card,.hire-agent-card,.role-detail-card,.stat-card,.ac-stat-card,.ac-io-card,.im-card,.td-card,.td-aside-card,.ko-insight-card,.ko-rail-card,.ko-chunk-card,.ko-catalog-bind__card,.kb-settings-card,.shell-roster-tile,.wf-howto-card,.wf-empty-template-card,.react-chat-picker-card,.react-chat-subtask-card,.react-chat-current-task-card,.react-chat-clarify-card,.react-chat-image-preview-card,.rv-launcher-agent-card,.subtask-execution-drawer-card,.sandbox-blocked-card,.tool-approval-panel):focus-within {border-color:#d7aa68!important;box-shadow:inset 0 0 0 1px #d7aa6838!important;}
+html body :is(#app,.react-chat-modal-overlay) :is(.evo-home-card,.evo-home-kpi,.evo-home-composer,.lighthouse-lower>section,.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-context-rail>section,.oneagnt-commander,.oneagnt-employee-row,.model-card,.skill-card,.app-card,.role-card,.pro-role-card,.pro-approval-card,.hire-agent-card,.role-detail-card,.stat-card,.ac-stat-card,.ac-io-card,.im-card,.td-card,.td-aside-card,.ko-insight-card,.ko-rail-card,.ko-chunk-card,.ko-catalog-bind__card,.kb-settings-card,.shell-roster-tile,.wf-howto-card,.wf-empty-template-card,.react-chat-picker-card,.react-chat-subtask-card,.react-chat-current-task-card,.react-chat-clarify-card,.react-chat-image-preview-card,.rv-launcher-agent-card,.subtask-execution-drawer-card,.sandbox-blocked-card,.tool-approval-panel):is(button,a,[role="button"]):not(:disabled):active {translate:0 1px;transition-duration:70ms;}
+html body :is(#app,.react-chat-modal-overlay) :is(.evo-home-card,.evo-home-kpi,.evo-home-composer,.lighthouse-lower>section,.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-context-rail>section,.oneagnt-commander,.oneagnt-employee-row,.model-card,.skill-card,.app-card,.role-card,.pro-role-card,.pro-approval-card,.hire-agent-card,.role-detail-card,.stat-card,.ac-stat-card,.ac-io-card,.im-card,.td-card,.td-aside-card,.ko-insight-card,.ko-rail-card,.ko-chunk-card,.ko-catalog-bind__card,.kb-settings-card,.shell-roster-tile,.wf-howto-card,.wf-empty-template-card,.react-chat-picker-card,.react-chat-subtask-card,.react-chat-current-task-card,.react-chat-clarify-card,.react-chat-image-preview-card,.rv-launcher-agent-card,.subtask-execution-drawer-card,.sandbox-blocked-card,.tool-approval-panel):is([aria-busy="true"],[data-loading="1"]) {animation:oa-border-signal 1.8s ease-in-out infinite;}
+#app :is(.lighthouse-more,.lighthouse-account,details)[open]>:not(summary) {animation:oa-card-arrive .22s ease-out backwards;}
+#app :is(.lighthouse-tabs button,.react-chat-aside-nav-item) {transition:background-color .18s ease,color .18s ease,border-color .18s ease;}
+#app .lighthouse-reference-wave {transform-origin:center;animation:oa-wave 2.8s ease-in-out infinite;}
+#app .oneagnt-lighthouse-hero {position:relative;overflow:hidden;}
+#app .evo-home-dashboard .oneagnt-lighthouse-hero::after {content:"";display:block!important;position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#f3d29922 48%,transparent 65%);animation:oa-scan 9s linear infinite;}
+#chat-persistent-host[hidden] *,#chat-persistent-host[hidden] *::after {animation-play-state:paused!important;}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+html body :is(#app,.react-chat-modal-overlay) :is(.evo-home-card,.evo-home-kpi,.evo-home-composer,.lighthouse-lower>section,.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-context-rail>section,.oneagnt-commander,.oneagnt-employee-row,.model-card,.skill-card,.app-card,.role-card,.pro-role-card,.pro-approval-card,.hire-agent-card,.role-detail-card,.stat-card,.ac-stat-card,.ac-io-card,.im-card,.td-card,.td-aside-card,.ko-insight-card,.ko-rail-card,.ko-chunk-card,.ko-catalog-bind__card,.kb-settings-card,.shell-roster-tile,.wf-howto-card,.wf-empty-template-card,.react-chat-picker-card,.react-chat-subtask-card,.react-chat-current-task-card,.react-chat-clarify-card,.react-chat-image-preview-card,.rv-launcher-agent-card,.subtask-execution-drawer-card,.sandbox-blocked-card,.tool-approval-panel):hover {border-color:#c69b59!important;box-shadow:inset 0 0 0 1px #c69b5925,0 5px 15px #0003!important;}
+html body :is(#app,.react-chat-modal-overlay) :is(.evo-home-card,.evo-home-kpi,.evo-home-composer,.lighthouse-lower>section,.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-context-rail>section,.oneagnt-commander,.oneagnt-employee-row,.model-card,.skill-card,.app-card,.role-card,.pro-role-card,.pro-approval-card,.hire-agent-card,.role-detail-card,.stat-card,.ac-stat-card,.ac-io-card,.im-card,.td-card,.td-aside-card,.ko-insight-card,.ko-rail-card,.ko-chunk-card,.ko-catalog-bind__card,.kb-settings-card,.shell-roster-tile,.wf-howto-card,.wf-empty-template-card,.react-chat-picker-card,.react-chat-subtask-card,.react-chat-current-task-card,.react-chat-clarify-card,.react-chat-image-preview-card,.rv-launcher-agent-card,.subtask-execution-drawer-card,.sandbox-blocked-card,.tool-approval-panel):is(button,a,[role="button"]):not(:disabled):hover {translate:0 -2px;transform:none;}
+#app :is(.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-employee-row,.evo-home-kpi)>svg {transition:translate .2s ease,color .2s ease;}
+#app :is(.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-employee-row,.evo-home-kpi):hover>svg {translate:2px 0;color:#e8bc79;}
+}
+@media (prefers-reduced-motion:reduce) {
+html body :is(#app,.react-chat-modal-overlay) :is(.evo-home-card,.evo-home-kpi,.evo-home-composer,.lighthouse-lower>section,.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-context-rail>section,.oneagnt-commander,.oneagnt-employee-row,.model-card,.skill-card,.app-card,.role-card,.pro-role-card,.pro-approval-card,.hire-agent-card,.role-detail-card,.stat-card,.ac-stat-card,.ac-io-card,.im-card,.td-card,.td-aside-card,.ko-insight-card,.ko-rail-card,.ko-chunk-card,.ko-catalog-bind__card,.kb-settings-card,.shell-roster-tile,.wf-howto-card,.wf-empty-template-card,.react-chat-picker-card,.react-chat-subtask-card,.react-chat-current-task-card,.react-chat-clarify-card,.react-chat-image-preview-card,.rv-launcher-agent-card,.subtask-execution-drawer-card,.sandbox-blocked-card,.tool-approval-panel),#app .lighthouse-reference-wave,#app .oneagnt-lighthouse-hero::after,#app details[open]>:not(summary) {animation:none!important;transition:none!important;translate:none!important;}
+}
+
+
+/* Workbench ambient HUD: decorative signals, never fabricated task status. */
+@keyframes oa-hud-sweep {from {transform:translateX(-110%);}to {transform:translateX(110%);}}
+@keyframes oa-hud-breathe {0%,100% {opacity:.35;}50% {opacity:.95;}}
+@keyframes oa-hud-wave {0%,100% {transform:scaleY(.4);}30% {transform:scaleY(1);}65% {transform:scaleY(.65);}}
+@keyframes oa-hud-radar {from {rotate:0deg;}to {rotate:360deg;}}
+#app .evo-home-dashboard:not(.evo-home-dashboard--overview) :is(.evo-home-composer,.lighthouse-lower>section,.oneagnt-context-rail>section,.lighthouse-actions>button,.evo-home-kpi-grid) {position:relative;isolation:isolate;}
+#app .evo-home-dashboard:not(.evo-home-dashboard--overview) :is(.evo-home-composer,.lighthouse-lower>section,.oneagnt-context-rail>section,.lighthouse-actions>button,.evo-home-kpi-grid)::before {
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+ background:linear-gradient(#e8b76c,#e8b76c) left top/24px 2px no-repeat,linear-gradient(#e8b76c,#e8b76c) left top/2px 16px no-repeat,linear-gradient(#8dbbc4,#8dbbc4) right bottom/24px 2px no-repeat,linear-gradient(#8dbbc4,#8dbbc4) right bottom/2px 16px no-repeat;
+ opacity:.7;
+}
+#app .evo-home-dashboard .lighthouse-reference-wave {position:relative;overflow:hidden;background-color:#151d21;border:1px solid #728e9380;}
+#app .evo-home-dashboard .lighthouse-reference-wave::after {content:"";position:absolute;inset:7px 12%;pointer-events:none;background:repeating-linear-gradient(90deg,#a6e1ec 0 2px,transparent 2px 7px);clip-path:polygon(0 45%,10% 30%,20% 42%,30% 15%,40% 35%,50% 0,60% 25%,70% 15%,80% 38%,90% 30%,100% 45%,100% 55%,90% 70%,80% 62%,70% 85%,60% 75%,50% 100%,40% 65%,30% 85%,20% 58%,10% 70%,0 55%);}
+#app .evo-home-dashboard .lighthouse-empty {position:relative;overflow:hidden;}
+#app .evo-home-dashboard .lighthouse-empty::before {content:"";position:absolute;width:100px;height:100px;left:calc(50% - 50px);top:8px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 65%,#83c8d126 92%,#9ce5ee70);border:1px solid #91bec128;}
+#app .evo-home-dashboard .lighthouse-empty>svg {position:relative;z-index:1;}
+#app .evo-home-dashboard .lighthouse-telemetry-label {position:relative;}
+#app .evo-home-dashboard .lighthouse-telemetry-label::after {content:"";position:absolute;bottom:8px;left:14px;width:110px;height:3px;background:repeating-linear-gradient(90deg,#dba65d 0 14px,transparent 14px 20px);pointer-events:none;}
+@media(prefers-reduced-motion:no-preference) {
+ #app .evo-home-dashboard .oneagnt-lighthouse-hero::after {display:block!important;background:linear-gradient(105deg,transparent 30%,#a9dce02b 46%,#e6b66b55 49%,transparent 53%)!important;animation:oa-hud-sweep 5s linear infinite!important;opacity:1!important;}
+ #app .evo-home-dashboard:not(.evo-home-dashboard--overview) :is(.evo-home-composer,.lighthouse-lower>section,.oneagnt-context-rail>section,.lighthouse-actions>button,.evo-home-kpi-grid)::before {animation:oa-hud-breathe 3.6s ease-in-out infinite;}
+ #app .evo-home-dashboard .lighthouse-actions>button:nth-child(2)::before,#app .evo-home-dashboard .lighthouse-resources::before {animation-delay:-1.2s;}
+ #app .evo-home-dashboard .oneagnt-context-rail>section::before {animation-delay:-2.4s;}
+ #app .evo-home-dashboard .lighthouse-reference-wave {animation:none;}
+ #app .evo-home-dashboard .lighthouse-reference-wave::after {animation:oa-hud-wave 1.4s ease-in-out infinite;}
+ #app .evo-home-dashboard .lighthouse-empty::before {animation:oa-hud-radar 8s linear infinite;}
+ #app .evo-home-dashboard .lighthouse-telemetry-label::after {animation:oa-hud-breathe 2s ease-in-out infinite;}
+ #chat-persistent-host[hidden] *,#chat-persistent-host[hidden] *::before,#chat-persistent-host[hidden] *::after {animation-play-state:paused!important;}
+}
+@media(prefers-reduced-motion:reduce) {#app .evo-home-dashboard *::before,#app .evo-home-dashboard *::after {animation:none!important;}}
+
+/* Full workbench motion coverage */
+@keyframes oa-rail-travel {0% {transform:translateX(0);opacity:0;}15%,85% {opacity:.9;}100% {transform:translateX(70px);opacity:0;}}
+@keyframes oa-reticle {0%,100% {opacity:.35;scale:.94;}50% {opacity:.8;scale:1;}}
+@keyframes oa-icon-power {0%,100% {opacity:.55;}50% {opacity:1;}}
+/* Small decorative layers preserve text legibility and never capture clicks. */
+#app .evo-home-dashboard :is(.lighthouse-resources>a,.oneagnt-employee-row,.lighthouse-recent>button,.lighthouse-task-list>button,.evo-home-kpi,.lighthouse-more,.lighthouse-reference-portrait) {position:relative;}
+#app .evo-home-dashboard :is(.lighthouse-resources>a,.oneagnt-employee-row,.lighthouse-recent>button,.lighthouse-task-list>button,.evo-home-kpi,.lighthouse-more)::before {content:"";position:absolute;left:8px;bottom:2px;width:28px;height:2px;background:linear-gradient(90deg,transparent,#a8d4dc,#dca65e);pointer-events:none;}
+#app .evo-home-dashboard .lighthouse-reference-portrait::after {content:"";position:absolute;right:15px;top:16px;width:56px;height:56px;border:1px solid #b9dce365;border-radius:50%;background:linear-gradient(#a4ccd7,#a4ccd7) center/1px 12px no-repeat,linear-gradient(#a4ccd7,#a4ccd7) center/12px 1px no-repeat;pointer-events:none;}
+#app .evo-home-dashboard .lighthouse-titlebar::after {content:"";position:absolute;left:260px;bottom:0;width:90px;height:1px;background:linear-gradient(90deg,transparent,#e0b475,transparent);pointer-events:none;}
+body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-nav-item.active {position:relative;}
+body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-nav-item.active::after {content:"";position:absolute;right:9px;top:calc(50% - 2px);width:4px;height:4px;background:#e9bd77;box-shadow:0 0 6px #e9bd7790;pointer-events:none;}
+@media(prefers-reduced-motion:no-preference) {
+ #app .evo-home-dashboard :is(.lighthouse-resources>a,.oneagnt-employee-row,.lighthouse-recent>button,.lighthouse-task-list>button,.evo-home-kpi,.lighthouse-more)::before {animation:oa-rail-travel 5s linear infinite;}
+ #app .evo-home-dashboard :is(.lighthouse-resources>a,.oneagnt-employee-row,.evo-home-kpi):nth-child(2n)::before {animation-delay:-2.5s;}
+ #app .evo-home-dashboard .lighthouse-reference-portrait::after {animation:oa-reticle 4s ease-in-out infinite;}
+ #app .evo-home-dashboard .lighthouse-titlebar::after {animation:oa-rail-travel 6s linear infinite;}
+ #app .evo-home-dashboard :is(.lighthouse-actions>button,.lighthouse-resources>a,.oneagnt-employee-row,.lighthouse-recent>h2,.evo-home-kpi)>svg:first-child {animation:oa-icon-power 4s ease-in-out infinite;}
+ body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-nav-item.active::after {animation:oa-icon-power 2.5s ease-in-out infinite;}
+ #app .evo-home-dashboard :is(button,a,input,textarea,summary):focus-visible {outline:2px solid #c5a676;outline-offset:3px;}
+ #app .evo-home-dashboard :is(.evo-home-btn,.oneagnt-commander button,.lighthouse-recent button,.lighthouse-task-list button) {transition:translate .18s ease,background-color .18s ease,box-shadow .18s ease;}
+ #app .evo-home-dashboard :is(.evo-home-btn,.oneagnt-commander button,.lighthouse-recent button,.lighthouse-task-list button):not(:disabled):hover {box-shadow:0 0 12px #d5b77f38;}
+ #app .evo-home-dashboard :is(.evo-home-btn,.oneagnt-commander button,.lighthouse-recent button,.lighthouse-task-list button):not(:disabled):active {translate:0 1px;}
+}
+@media(prefers-reduced-motion:reduce) {
+ #app .evo-home-dashboard *,#app .evo-home-dashboard *::before,#app .evo-home-dashboard *::after,#app-shell-aside .react-chat-aside-nav-item.active::after {animation:none!important;transition:none!important;}
+}
+
+/* OneAgent armored core identity */
+html body #app .lighthouse-reference-mark,html body #app #app-shell-aside .react-chat-aside-brand-logo.lighthouse-reference-mark {background:url("/images/oneagnt-app-icon.png") center/contain no-repeat!important;filter:none!important;}

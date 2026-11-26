@@ -1,0 +1,232 @@
+/* Lighthouse command terminal — workbench-only visual layer. */
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) { --bg-primary:#202121; --bg-secondary:#292a29; --bg-tertiary:#30312f; --text-primary:#eee9df; --text-secondary:#b4b1aa; --text-tertiary:#93928c; --border-primary:#51514b; --accent:#d99432; --accent-primary:#d99432; --accent-muted:#d994321c; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) { color:#eee9df; background:#202121; font-family:'Segoe UI','Microsoft YaHei',sans-serif; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-dashboard__inner { padding:10px 14px; gap:12px 16px; grid-template-columns:minmax(0,1fr) 300px; max-width:none; }
+.oneagnt-lighthouse-hero { min-height:210px; padding:38px 26px; box-sizing:border-box; background:#232423 url('/images/oneagnt-lighthouse-banner.png') center/cover; border:1px solid #56554e; }
+.oneagnt-lighthouse-hero h2 { margin:0 0 12px; font-size:clamp(26px,3vw,43px); color:#f5eee2; letter-spacing:3px; text-shadow:0 2px 10px #000; }
+.oneagnt-lighthouse-hero p { margin:0; color:#dfd1b9; font-size:15px; letter-spacing:2px; }
+.evo-home-dashboard .oneagnt-context-rail { gap:12px; }
+.evo-home-dashboard .oneagnt-context-rail section { background:#252625; border:1px solid #58584f; border-radius:3px; box-shadow:inset 0 0 0 3px #ffffff03; padding:16px; color:#eee9df; }
+.evo-home-dashboard .oneagnt-context-rail .oneagnt-commander { padding:0; overflow:hidden; }
+.oneagnt-commander img { display:block; width:100%; height:280px; object-fit:cover; object-position:50% 18%; }
+.oneagnt-commander>div { padding:14px; }.oneagnt-commander button { width:100%; padding:11px; background:#dfd0b8; color:#20211f; border:1px solid #f4e7d1; border-radius:3px; font-size:16px; font-weight:650; cursor:pointer; }
+.evo-home-dashboard .oneagnt-context-rail h2 { color:#eee9df; font-size:16px; margin-bottom:12px; }
+.evo-home-dashboard .oneagnt-context-rail h2 svg { color:#d7b16f; }
+.evo-home-dashboard .oneagnt-context-rail a,.evo-home-dashboard .oneagnt-context-rail p,.evo-home-dashboard .oneagnt-employee-row small { color:#c7c4bb; }
+.evo-home-dashboard .oneagnt-context-rail a { padding:10px; border:1px solid #58584f; border-radius:2px; }
+.evo-home-dashboard .oneagnt-context-rail a:hover { color:#fff0d3; background:#38372f; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-card,.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi,.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer { background:#292a29; color:#eee9df; border:1px solid #626057; border-radius:3px; box-shadow:inset 0 0 0 3px #ffffff03; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer::before { content:'02  任务执行 / TASK EXECUTION'; display:block; padding:9px 12px; border-bottom:1px solid #55554d; color:#d5b075; font-size:12px; letter-spacing:1px; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) textarea { background:#30312f!important; color:#eee9df!important; border-color:#777469!important; font-size:15px; min-height:96px; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) textarea::placeholder { color:#bdbbb2; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-btn { border-radius:3px; border-color:#666258; color:#e5dfd2; background:#32332f; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-btn--send { background:#e2d3bb; color:#22231f; border-color:#eadcc5; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid { grid-template-columns:repeat(5,minmax(0,1fr)); order:20; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-card--todos { grid-column:1/-1; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-list__item { border-color:#4d4d45; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-header { grid-row:1; }
+.evo-home-dashboard .oneagnt-diagnostics-details { color:#b5af9f; }
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) #app-shell-aside { background:#242524!important; border-color:#57564d; color:#eee9df; }
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) #app-shell-aside .react-chat-aside-nav-item { color:#dfdbd1; border-radius:2px; }
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) #app-shell-aside .react-chat-aside-nav-item:is(.active,.is-active) { background:#403b30; color:#fff1da; border-left:3px solid #d99432; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) :focus-visible { outline:2px solid #e6ad55; outline-offset:3px; }
+@media(max-width:1150px) { .evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-dashboard__inner { grid-template-columns:1fr; }.oneagnt-commander img { height:220px; } }
+@media(max-width:650px) { .evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-row { grid-template-columns:1fr; }.oneagnt-lighthouse-hero { min-height:170px; padding:25px 18px; } }
+
+/* Reference calibration at 1672 x 941; preserve additional modules below fold. */
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app,html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #main-col,html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside.shell-aside-host { background:#222322!important; color:#eee9df!important; }
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside.shell-aside-host { width:218px!important; min-width:218px!important; }
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside button,html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside a { color:#e4e0d8!important; }
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-nav-item { font-size:16px!important; min-height:44px; margin:0 5px; background:transparent!important; }
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-nav-item.active { background:#494338!important; border-left:4px solid #dd9637; }
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside svg { width:21px; height:21px; }
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) .react-chat-aside-toolbar-title { font-size:23px!important; max-width:none!important; }
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) .evo-home-dashboard { padding:0!important; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-dashboard__inner { padding:0 12px!important; gap:12px!important; grid-template-columns:minmax(0,1fr) 320px!important; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-header { min-height:34px; }
+.oneagnt-lighthouse-hero { min-height:225px; padding:38px 22px; }
+.evo-home-dashboard .oneagnt-context-rail { grid-row:1 / span 8!important; }
+.oneagnt-commander img { height:320px; object-position:50% 18%; }
+.oneagnt-commander>div { padding:12px; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer { grid-row:3; padding:10px!important; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer__input { font-size:17px; min-height:100px!important; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer__ai-tip { font-size:11px; margin:4px 0 0; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer__bar { margin-top:8px; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-btn--send { width:auto; min-width:145px; gap:12px; font-size:17px; }
+.lighthouse-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; grid-row:4; }
+.lighthouse-actions button { display:flex; align-items:center; gap:12px; min-height:64px; padding:10px 16px; border:1px solid #626057; background:#2b2c2a; color:#e9e3d7; border-radius:3px; text-align:left; cursor:pointer; }
+.lighthouse-actions button>span { flex:1; font-size:17px; font-weight:600; }.lighthouse-actions small { display:block; font-size:11px; font-weight:400; color:#b8b4a9; margin-top:5px; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-card--live { grid-row:5; min-height:180px; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid { grid-row:6; grid-column:1/-1; margin:0!important; }
+.evo-home-dashboard .oneagnt-diagnostics-details { grid-row:8; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-cmd-pulse { grid-row:7; background:#2c2d29!important; border-color:#5d5c52!important; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer button:not(.evo-home-btn--send),.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-todo-tab { background:#32332f!important; color:#e5dfd2!important; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi { border-radius:0; padding:12px 18px; box-shadow:none; }
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi__value { font-size:27px; }
+@media(max-width:1150px) { .evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-dashboard__inner { grid-template-columns:minmax(0,1fr)!important; }.evo-home-dashboard .oneagnt-context-rail { grid-column:1!important;grid-row:auto!important; }.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {grid-column:1;} }
+@media(max-width:650px) { .lighthouse-actions {grid-template-columns:1fr;}.oneagnt-lighthouse-hero h2 {font-size:26px;letter-spacing:0;} }
+
+/* Structural fidelity pass: one grid, fixed reference proportions. */
+.lighthouse-titlebar { position:fixed; inset:0 0 auto; height:48px; z-index:90; display:flex; align-items:center; gap:35px; padding:0 25px; background:#252624; border-bottom:1px solid #56544b; color:#eee8da; box-sizing:border-box; }
+.lighthouse-titlebar strong { display:flex; align-items:center; gap:12px; font-size:25px; font-weight:650; }.lighthouse-titlebar strong svg { color:#d99341; }.lighthouse-titlebar>span {font-size:20px;}.lighthouse-titlebar small {font-size:12px;color:#aaa99f;}.lighthouse-titlebar input {margin-left:auto;width:330px;height:32px;background:#363733;color:#ece9df;border:1px solid #777367;border-radius:3px;padding:0 12px;font-size:14px;}.lighthouse-titlebar a {color:#dfd9cb;text-decoration:none;font-size:14px;}
+body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) .react-chat-aside-toolbar { visibility:hidden; }
+body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #shell-chat-panel,body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #shell-chat-panel * {background-color:#252622!important;color:#c9c5b8!important;}
+body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-primary {padding-top:25px!important;}
+body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-nav-item {height:43px!important;min-height:43px!important;font-size:17px!important;border-radius:0!important;}
+body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-nav-ic svg {width:21px;height:21px;stroke-width:1.5;}
+body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) .evo-home-dashboard {font-family:'Segoe UI','Microsoft YaHei',sans-serif!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-dashboard__inner {gap:12px!important;padding:0 12px!important;grid-template-columns:minmax(0,1fr) 330px!important;}
+.evo-home-dashboard .oneagnt-lighthouse-hero {grid-row:1!important;min-height:225px!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer {grid-row:2!important;min-height:200px;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer::before {font-size:14px;padding:0 8px 8px;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer__input {font-family:inherit!important;font-size:18px!important;line-height:1.5;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer__bar {padding:0 8px!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-btn {font-size:14px!important;height:34px;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-btn--send {font-size:19px!important;min-width:180px;}
+.evo-home-dashboard .lighthouse-actions {grid-row:3!important;gap:20px;}.lighthouse-actions button {min-height:60px;}
+.evo-home-dashboard .lighthouse-lower {grid-row:4;display:grid;grid-template-columns:1.65fr 1fr;gap:16px;min-height:250px;}
+.lighthouse-lower>section {border:1px solid #626057;background:#282927;box-shadow:inset 0 0 0 3px #ffffff03;min-width:0;}
+.lighthouse-lower h2 {font-size:14px;font-weight:600;border-bottom:1px solid #57574f;padding:10px 14px;margin:0;display:flex;align-items:center;gap:10px;}.lighthouse-lower h2>span {color:#dc9a39;font-size:20px;}.lighthouse-lower h2 small {color:#aaa89f;font-size:11px;font-weight:400;}
+.lighthouse-tabs {display:flex;gap:22px;padding:0 16px;border-bottom:1px solid #44463f;}.lighthouse-tabs button {background:none;border:0;color:#bfbdb4;padding:10px 0;font-size:14px;cursor:pointer;}.lighthouse-tabs button[aria-pressed=true] {color:#eee7d9;border-bottom:2px solid #d99939;}
+.lighthouse-empty {min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#aba99f;gap:10px;padding:12px;text-align:center;}.lighthouse-empty strong {color:#ece7db;font-size:17px;font-weight:500;}.lighthouse-empty p {font-size:12px;margin:0;}
+.lighthouse-resources>a {margin:18px 16px;display:flex;align-items:center;gap:14px;padding:15px;background:#30312e;border:1px solid #68655a;color:#e7dfcf;text-decoration:none;}.lighthouse-resources a>span {flex:1;font-size:19px;}.lighthouse-resources small {display:block;font-size:12px;color:#b2afa5;margin-top:5px;}
+.lighthouse-task-list>button,.lighthouse-recent button {display:flex;width:100%;gap:10px;align-items:center;padding:12px;background:#2b2c29;color:#e7e1d4;border:0;border-bottom:1px solid #504f46;text-align:left;cursor:pointer;}.lighthouse-task-list>button>span,.lighthouse-recent button>span {flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.lighthouse-recent button {border:1px solid #55544b;margin-top:8px;}
+.evo-home-dashboard .oneagnt-context-rail {grid-row:1 / 5!important;gap:12px;display:grid;grid-template-rows:auto auto 1fr;}
+.evo-home-dashboard .oneagnt-context-rail section {padding:12px;}.evo-home-dashboard .oneagnt-context-rail .oneagnt-commander {padding:0;}.oneagnt-commander img {height:288px!important;object-position:50% 18%;}.oneagnt-commander>div {padding:12px;}.oneagnt-commander button {padding:7px;font-size:18px;}.oneagnt-employee-row {font-size:15px!important;padding:8px!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {grid-row:5!important;gap:0;background:#282927;border:1px solid #68655a;padding:10px;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi {border:0!important;border-right:1px solid #56554a!important;min-height:65px;background:transparent!important;}.evo-home-kpi:last-child {border-right:0!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi__meta>div:not(.evo-home-kpi__label):not(.evo-home-kpi__value) {display:none;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi__label {font-size:14px;color:#d7d3c7;}.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi svg {color:#dfd4bb!important;}.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi__icon {background:transparent!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-header {grid-row:7!important;}.evo-home-dashboard .oneagnt-diagnostics-details {grid-row:8!important;}.evo-home-dashboard .lighthouse-more {grid-column:1/-1;grid-row:9;color:#bcb7aa;}.lighthouse-more summary {padding:12px;cursor:pointer;}
+@media(max-width:1150px) {.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-dashboard__inner {grid-template-columns:1fr!important;}.evo-home-dashboard .oneagnt-context-rail {grid-row:10!important;}.lighthouse-titlebar input {width:180px;}.lighthouse-titlebar>span {display:none;} }
+@media(max-width:650px) {.evo-home-dashboard .lighthouse-lower {grid-template-columns:1fr;}.lighthouse-titlebar input {display:none;}.lighthouse-titlebar {padding:0 12px;gap:15px;}.lighthouse-titlebar strong {font-size:19px;} }
+
+/* Final reference viewport height calibration. */
+body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #chat-persistent-host,body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #content,body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) .react-chat-main {background:#222322!important;}
+.evo-home-dashboard .oneagnt-lighthouse-hero {min-height:220px!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer__ai-tip {display:none;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer {min-height:195px!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer__tools button {font-size:15px!important;}
+.evo-home-dashboard .lighthouse-actions button {min-height:58px;padding:8px 14px;}
+.evo-home-dashboard .lighthouse-lower {min-height:230px;}.lighthouse-empty {min-height:130px;}.lighthouse-resources>a {margin:14px 16px;padding:12px;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {padding:6px;}.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi {min-height:58px;padding:6px 18px;}
+
+/* Remove inherited conversation gutters only while the workbench is mounted. */
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) .chat-messages-inner--home {padding:0!important;}
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) :is(.react-chat-messages-wrap,.react-chat-conversation-col,.react-chat-main-body,.react-chat-main-col--home,.react-chat-conversation-frame) {background:#222322!important;}
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) .evo-home-dashboard :is(button,input,textarea,h2,strong,a,span,p,small) {font-family:'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif;}
+.evo-home-dashboard .oneagnt-lighthouse-hero h2 {font-weight:700!important;font-size:44px!important;letter-spacing:4px!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi {max-height:88px;}
+@media(max-width:650px) {.evo-home-dashboard .oneagnt-lighthouse-hero h2 {font-size:26px!important;letter-spacing:1px!important;}}
+
+/* Use the selected artwork itself as a raster atlas, with live controls above it. */
+.lighthouse-reference-mark {display:block;width:33px;height:28px;background:url('/images/oneagnt-workbench-reference.png') -24px -10px / 1672px 941px no-repeat;}
+.evo-home-dashboard .oneagnt-lighthouse-hero {background-image:url('/images/oneagnt-workbench-reference.png')!important;background-size:152.69% auto!important;background-position:38.13% 6.79%!important;min-height:234px!important;padding:0!important;}
+.evo-home-dashboard .oneagnt-lighthouse-hero :is(h2,p) {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.evo-home-dashboard .oneagnt-commander .lighthouse-reference-portrait {padding:0!important;width:100%;aspect-ratio:352/315;background:url('/images/oneagnt-workbench-reference.png') 100% 7.67% / 475% auto no-repeat;}
+.evo-home-dashboard .lighthouse-empty>svg {width:310px;height:95px;stroke:transparent;background:url('/images/oneagnt-workbench-reference.png') -420px -667px / 1672px 941px no-repeat;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-dashboard__inner {padding:0!important;grid-template-columns:minmax(0,1fr) 350px!important;}
+.evo-home-dashboard .oneagnt-lighthouse-hero::before,.evo-home-dashboard .oneagnt-lighthouse-hero::after {display:none!important;}
+@media(max-width:1150px) {.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-dashboard__inner {grid-template-columns:minmax(0,1fr)!important;}.evo-home-dashboard .oneagnt-lighthouse-hero {min-height:0!important;aspect-ratio:1095/234;}.evo-home-dashboard .oneagnt-context-rail {max-width:100%;}.lighthouse-reference-portrait {max-height:315px;}}
+
+.evo-home-dashboard .oneagnt-commander .lighthouse-assistant-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.lighthouse-reference-wave {height:46px;margin:0 0 8px;background:url('/images/oneagnt-workbench-reference.png') -1344px -366px / 1672px 941px no-repeat;}
+.evo-home-dashboard .oneagnt-lighthouse-hero {min-height:0!important;aspect-ratio:1095/234;}
+.evo-home-dashboard .lighthouse-lower {min-height:250px;}
+.evo-home-dashboard .lighthouse-empty {box-sizing:border-box;min-height:0;height:173px;padding:8px;gap:5px;}
+.evo-home-dashboard .lighthouse-empty>svg {flex-shrink:0;height:95px;}
+.evo-home-dashboard .lighthouse-lower h2 {height:36px;box-sizing:border-box;padding:4px 14px;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer__input {font-family:'Microsoft YaHei',sans-serif!important;font-size:22px!important;border:1px solid #848278!important;border-radius:2px;padding:10px 18px!important;}
+.evo-home-dashboard .lighthouse-tabs button {padding:7px 0;}
+.evo-home-dashboard .lighthouse-resources>a {padding:10px 15px;margin:18px 16px;}
+@media(min-width:1151px) {
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) .evo-home-dashboard:not(.evo-home-dashboard--overview) {margin-left:-24px!important;margin-right:-24px!important;width:calc(100% + 48px)!important;max-width:none!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {height:84px;box-sizing:border-box;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi {height:70px!important;min-height:0!important;box-sizing:border-box;}
+}
+
+/* Original panel-edge artwork, clipped to the frame; content remains live. */
+.evo-home-dashboard .lighthouse-lower>section,.evo-home-dashboard .lighthouse-actions button {position:relative;}
+.evo-home-dashboard .lighthouse-lower>section::after {content:"";position:absolute;inset:0;pointer-events:none;background:url('/images/oneagnt-workbench-reference.png') 23.43% 83.74% / 254.88% 373.41% no-repeat;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,8px 8px,8px calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 8px,8px 8px);}
+.evo-home-dashboard .lighthouse-actions button::after {content:"";position:absolute;inset:0;pointer-events:none;background:url('/images/oneagnt-workbench-reference.png') 18.08% 57% / 477.71% 1517.74% no-repeat;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,7px 7px,7px calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 7px,7px 7px);}
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-primary {padding-top:64px!important;}
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-nav-item {font-size:19px!important;}
+.evo-home-dashboard .lighthouse-actions button>span {font-size:20px!important;}
+.evo-home-dashboard .lighthouse-resources a>span {font-size:20px!important;}
+
+/* Header typography measured against the selected 1672px reference. */
+.evo-home-dashboard .lighthouse-titlebar {gap:35px;height:48px;padding:0 25px;}
+.evo-home-dashboard .lighthouse-titlebar strong {flex:0 0 202px;gap:10px;font-family:'Segoe UI','Microsoft YaHei',sans-serif!important;font-size:26px!important;font-weight:600;line-height:32px;letter-spacing:-.4px;}
+.evo-home-dashboard .lighthouse-titlebar>span {font-family:'Microsoft YaHei','Segoe UI',sans-serif!important;font-size:22px!important;font-weight:600;line-height:30px;white-space:nowrap;}
+.evo-home-dashboard .lighthouse-titlebar small {font-family:'Segoe UI',sans-serif!important;font-size:13px!important;font-weight:400;line-height:20px;color:#b8b8b5;letter-spacing:.15px;}
+.evo-home-dashboard .lighthouse-titlebar input {font-family:'Microsoft YaHei','Segoe UI',sans-serif!important;font-size:16px!important;}
+.evo-home-dashboard .lighthouse-titlebar>a {font-size:16px!important;}
+@media(max-width:1150px) {.evo-home-dashboard .lighthouse-titlebar strong {flex-basis:auto;}}
+@media(max-width:650px) {.evo-home-dashboard .lighthouse-titlebar {padding:0 12px;gap:15px;}.evo-home-dashboard .lighthouse-titlebar strong {font-size:20px!important;}}
+
+/* Restore native desktop controls and the reference telemetry footer. */
+.evo-home-dashboard .lighthouse-titlebar {gap:24px;padding-right:4px;}
+.evo-home-dashboard .lighthouse-titlebar strong {flex-basis:213px;}
+.evo-home-dashboard .lighthouse-titlebar input {width:clamp(180px,23vw,384px);min-width:120px;}
+.lighthouse-account {position:relative;flex-shrink:0;border-left:1px solid #67655d;padding-left:24px;color:#eee9df;font-size:16px;}
+.lighthouse-account summary {list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap;}
+.lighthouse-account summary::-webkit-details-marker {display:none;}
+.lighthouse-account>div {position:absolute;right:0;top:36px;width:180px;padding:8px;background:#292a28;border:1px solid #706b5c;box-shadow:0 8px 24px #0008;}
+.lighthouse-account a {display:block;padding:10px;color:#eee9df;text-decoration:none;}
+.lighthouse-account a:hover {background:#444034;}
+.evo-home-dashboard .lighthouse-titlebar .ep-window-controls {position:static!important;display:flex;align-items:center;flex-shrink:0;margin:0 0 0 4px;border-left:1px solid #67655d;}
+.evo-home-dashboard .lighthouse-titlebar .ep-window-controls-btn {width:44px;height:46px;background:transparent;color:#eee9df;border:0;cursor:pointer;}
+.evo-home-dashboard .lighthouse-titlebar .ep-window-controls-icon {width:18px;height:18px;}
+.evo-home-dashboard .lighthouse-titlebar .ep-window-controls-btn:hover {background:#494941;}
+.evo-home-dashboard .lighthouse-titlebar .ep-window-controls-btn--close:hover {background:#b33932;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {position:relative;grid-template-columns:200px repeat(5,minmax(0,1fr))!important;}
+.lighthouse-telemetry-label {display:flex;align-items:flex-start;gap:12px;padding:10px;color:#eee9df;}
+.lighthouse-telemetry-label b {font-size:20px;color:#dc9a39;}.lighthouse-telemetry-label span {font-size:14px;font-weight:600;white-space:nowrap;}.lighthouse-telemetry-label small {display:block;font-size:10px;color:#aaa89f;font-weight:400;margin-top:5px;}
+.evo-home-dashboard .evo-home-kpi-grid::after {content:"";position:absolute;inset:0;pointer-events:none;background:url('/images/oneagnt-workbench-reference.png') 97.48% 98.71% / 116.6% 1107% no-repeat;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,7px 7px,7px calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 7px,7px 7px);}
+.evo-home-dashboard .lighthouse-more {grid-row:6!important;margin:0!important;background:#252624;border:1px solid #514f46;}
+.evo-home-dashboard .lighthouse-more>summary {display:flex;align-items:center;justify-content:space-between;padding:10px 16px;font-size:13px;list-style:none;}
+.evo-home-dashboard .lighthouse-more>summary::-webkit-details-marker {display:none;}
+.lighthouse-more[open]>summary svg {transform:rotate(180deg);}
+.lighthouse-footer-content {padding:16px;display:grid;gap:12px;}
+.lighthouse-footer-content .evo-home-header {margin:0!important;}.lighthouse-footer-content .oneagnt-diagnostics-details {grid-row:auto!important;}
+.evo-home-dashboard .lighthouse-more>.evo-home-row {margin:16px;}
+@media(max-width:1150px) {.evo-home-dashboard .lighthouse-titlebar strong {flex-basis:auto;}.evo-home-dashboard .lighthouse-titlebar {gap:14px;}.lighthouse-account {padding-left:12px;}.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {height:auto;grid-template-columns:repeat(3,minmax(0,1fr))!important;}.lighthouse-telemetry-label {grid-column:1/-1;}}
+@media(max-width:650px) {.evo-home-dashboard .lighthouse-titlebar {gap:8px;}.lighthouse-account {font-size:13px;padding-left:8px;}.evo-home-dashboard .lighthouse-titlebar .ep-window-controls-btn {width:30px;}.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .lighthouse-more {grid-column:1 / -1!important;width:100%!important;max-width:none!important;box-sizing:border-box;}
+
+/* Boot-matched chamfered edges: keep OneAgent's industrial cut corners instead of square cards. */
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) .evo-home-dashboard:not(.evo-home-dashboard--overview) {
+  --oa-boot-cut-lg: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+  --oa-boot-cut-md: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  --oa-boot-cut-sm: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+}
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) .evo-home-dashboard:not(.evo-home-dashboard--overview) :is(
+  .oneagnt-lighthouse-hero,
+  .evo-home-composer,
+  .lighthouse-lower>section,
+  .evo-home-kpi-grid
+) { border-radius:0!important; clip-path:var(--oa-boot-cut-lg); }
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) .evo-home-dashboard:not(.evo-home-dashboard--overview) :is(
+  .oneagnt-context-rail>section,
+  .evo-home-card,
+  .lighthouse-more
+) { border-radius:0!important; clip-path:var(--oa-boot-cut-md); }
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) .evo-home-dashboard:not(.evo-home-dashboard--overview) :is(
+  .lighthouse-actions button,
+  .lighthouse-resources>a,
+  .lighthouse-recent button,
+  .oneagnt-employee-row,
+  .oneagnt-commander button,
+  .evo-home-btn,
+  .lighthouse-tabs button,
+  .lighthouse-titlebar input,
+  .lighthouse-account>div,
+  .evo-home-composer__input,
+  .evo-home-composer__tools button
+) { border-radius:0!important; clip-path:var(--oa-boot-cut-sm); }
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) #app-shell-aside .react-chat-aside-nav-item {
+  border-radius:0!important;
+  clip-path:polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}

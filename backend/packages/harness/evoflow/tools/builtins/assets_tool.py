@@ -1,0 +1,581 @@
+"""Unified Asset Hub tool — search / read / list / note / profile.
+
+Standing · episodic · journal · craft share Markdown + frontmatter.
+``assets note`` writes by tag straight to the destination; prefer this over
+legacy ``experience_*`` / raw vault dumps for entity assets.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+from typing import Annotated
+
+from langchain.tools import InjectedToolCallId, ToolRuntime, tool
+from langgraph.typing import ContextT
+
+logger = logging.getLogger(__name__)
+
+assets_tool_ui_metadata = {
+    "label": "实体资产",
+    "icon": "🗂️",
+    "group": "memory",
+    "description": "统一读写实体资产：记忆、过程、反思、经验(craft)、用户画像、员工情感 — search/read/list/note/write/profile/affect。",
+}
+
+_SLUG_RE = re.compile(r"[^a-zA-Z0-9\u4e00-\u9fff_-]+")
+
+
+def _ctx_get(ctx: object, key: str) -> str:
+    if ctx is None:
+        return ""
+    if isinstance(ctx, dict):
+        return str(ctx.get(key) or "").strip()
+    getter = getattr(ctx, "get", None)
+    if callable(getter):
+        return str(getter(key) or "").strip()
+    return str(getattr(ctx, key, None) or "").strip()
+
+
+def _agent_from_runtime(runtime: ToolRuntime[ContextT, dict] | None) -> str:
+    """Session agent / employee code from run context (identity for entity routing)."""
+    if runtime is None:
+        return ""
+    ctx = getattr(runtime, "context", None)
+    for key in ("proactive_agent_code", "agent_name", "agent_code", "position_code"):
+        v = _ctx_get(ctx, key)
+        if v:
+            return v
+    cfg = getattr(runtime, "config", None) or {}
+    if isinstance(cfg, dict):
+        conf = cfg.get("configurable") if isinstance(cfg.get("configurable"), dict) else {}
+        for key in ("proactive_agent_code", "agent_name"):
+            v = str(conf.get(key) or "").strip()
+            if v:
+                return v
+    return ""
+
+
+def _principal_from_runtime(runtime: ToolRuntime[ContextT, dict] | None) -> str:
+    """Current principal id from run context — anchors per-user asset buckets.
+
+    Asset Center reads ``assets/users/<pid>/`` for authenticated callers;
+    dialogue-time profile/memory writes must land in the same bucket, or
+    updates stay invisible to the panel (shared-bucket bug).
+    """
+    try:
+        from evoflow.authz.runtime_identity import principal_id_from_runtime
+
+        return str(principal_id_from_runtime(runtime) or "").strip()
+    except Exception:
+        return ""
+
+
+def _resolve_entity(
+    runtime: ToolRuntime[ContextT, dict] | None,
+    *,
+    entity_type: str = "",
+    entity_id: str = "",
+    scope: str = "",
+    action: str = "",
+    path: str = "",
+):
+    from evoflow.assets.guidance import resolve_memory_entity, resolve_profile_entity
+    from evoflow.assets.paths import EntityRef, sanitize_user_asset_id
+
+    et = str(entity_type or "").strip().lower()
+    eid = str(entity_id or "").strip()
+    sc = str(scope or "").strip().lower()
+    act = str(action or "").strip().lower()
+    rel = str(path or "").strip().lstrip("/").lower()
+    pid = _principal_from_runtime(runtime)
+
+    def _user_entity() -> EntityRef:
+        """User asset bucket: per-principal when authenticated, shared otherwise."""
+        if pid:
+            return EntityRef("user", sanitize_user_asset_id(pid)).normalized()
+        return EntityRef("user", "user").normalized()
+
+    # User profile dimensions always belong to the user entity (asset center).
+    if act == "profile":
+        return _user_entity()
+    if sc in ("workspace", "project", "ws") or et == "workspace":
+        raise PermissionError(
+            "workspace_memory_disabled: use employee/user assets instead of project workspace memory"
+        )
+    if et and eid:
+        ent = EntityRef(et, eid).normalized()
+        if ent.entity_type == "user":
+            # Mirror resolve-side anti-IDOR: authenticated callers always use
+            # their own bucket; unauthenticated legacy keeps explicit/shared id.
+            if pid:
+                return _user_entity()
+            if eid.lower() in ("user", "me", "self"):
+                return EntityRef("user", "user").normalized()
+            return ent
+        if ent.entity_type == "agent" and act in ("note", "search", "list"):
+            return _user_entity()
+        if ent.entity_type == "agent" and act == "read" and rel.startswith("profile/"):
+            return ent
+        if ent.entity_type == "agent":
+            return _user_entity()
+        if ent.entity_type == "employee":
+            current_agent = (_agent_from_runtime(runtime) or "").strip().lower()
+            if act == "note":
+                # 写入只落当前员工自己的树；无员工身份的会话不允许显式写他人员工
+                if not current_agent:
+                    raise PermissionError("employee_entity_forbidden_without_session_agent")
+                if current_agent != ent.entity_id:
+                    return EntityRef("employee", current_agent).normalized()
+                return ent
+            # 读 / 列表 / 检索同样不允许跨员工（防提示注入越权读他人员工的日志）
+            if not current_agent or current_agent != ent.entity_id:
+                raise PermissionError("cross_employee_entity_forbidden")
+            return ent
+        return ent
+    agent = _agent_from_runtime(runtime) or None
+    if act == "read" and rel.startswith("profile/"):
+        return resolve_profile_entity(agent_name=agent, principal_id=pid)
+    # Employee chat memory (note/search/list/read) belongs on the employee tree,
+    # not the caller's user bucket — otherwise note writes succeed then read
+    # returns not_found under assets/users/<pid>/ (authenticated sessions).
+    if agent and act in ("note", "search", "list", "read", ""):
+        from evoflow.assets.guidance import is_employee_agent_name
+
+        if is_employee_agent_name(agent):
+            return resolve_memory_entity(agent_name=agent, principal_id=pid)
+    if pid:
+        # Default memory bucket follows the authenticated caller.
+        return _user_entity()
+    return resolve_memory_entity(agent_name=agent)
+
+
+def _normalize_asset_rel(path: str, entity=None) -> str:
+    """Accept LLM shortcuts: ``_inbox/...`` → ``memory/_inbox/...``; bare ``foo.md`` → entity path."""
+    if entity is not None:
+        from evoflow.assets.paths import resolve_asset_rel
+
+        return resolve_asset_rel(entity, path)
+    rel = str(path or "").strip().replace("\\", "/").lstrip("/")
+    if rel.startswith("_inbox/") or rel == "_inbox":
+        return f"memory/{rel}"
+    return rel
+
+def _slug(text: str, *, fallback: str = "note") -> str:
+    s = _SLUG_RE.sub("-", str(text or "").strip()).strip("-_")[:48]
+    return s or fallback
+
+
+def _resolve_write_mode(mode: str = "", query: str = "") -> str:
+    """Prefer explicit ``mode``; legacy ``query=append|replace`` still accepted."""
+    m = str(mode or "").strip().lower()
+    if m in ("append", "replace"):
+        return m
+    q = str(query or "").strip().lower()
+    if q in ("append", "replace"):
+        return q
+    return "append"
+
+
+@tool("assets", parse_docstring=True)
+def assets_tool(
+    action: str,
+    runtime: ToolRuntime[ContextT, dict],
+    tool_call_id: Annotated[str, InjectedToolCallId],
+    query: str = "",
+    path: str = "",
+    kinds: str = "",
+    kind: str = "",
+    mode: str = "",
+    content: str = "",
+    entity_type: str = "",
+    entity_id: str = "",
+    scope: str = "",
+    max_results: int = 12,
+) -> str:
+    """Search / read / list / note / write / profile / affect on Entity Asset Hub.
+
+    落点、何时写、何时更新：以系统提示 ``## Entity assets``（read_path）为准，此处不重复。
+
+    Paths (kind → file): preference→standing.md；process→episodic/；
+    experience→craft/；reflection→journal/；profile→USER.md；affect→affect.md.
+    note 新建时文件名取正文第一行标题（须短且自描述，见系统提示 Entity assets）。
+
+    Actions: search | read | list | note | write | profile | affect.
+    note 必须带 kind；write 覆盖 path；profile/affect 用 mode=append|replace。
+    query 仅 search。引用资产时回复可附 ``<evo-asset-citation>``。
+
+    Args:
+        action: search | read | list | note | write | profile | affect
+        query: Search keywords only (not write mode)
+        path: Basename or relative path; for note = update target when set
+        kinds: Search filter: standing,episodic,journal,craft,handbook,all
+        kind: Note type: preference | process | experience | reflection
+        mode: append | replace (profile / affect / preference standing rewrite)
+        content: Note / write / profile / affect markdown body (no type tag needed)
+        entity_type: Optional entity type override (user|employee|agent|…)
+        entity_id: Optional entity id override
+        scope: Optional scope shorthand (user|employee|…)
+        max_results: Search hit cap (default 12)
+    """
+    _ = tool_call_id
+    act = str(action or "").strip().lower()
+    try:
+        entity = _resolve_entity(
+            runtime,
+            entity_type=entity_type,
+            entity_id=entity_id,
+            scope=scope,
+            action=act,
+            path=path,
+        )
+    except Exception as exc:
+        return json.dumps({"ok": False, "error": f"bad_entity:{exc}"}, ensure_ascii=False)
+
+    try:
+        from evoflow.assets.hub import ensure_entity_tree, list_tree, read_text_file
+
+        ensure_entity_tree(entity)
+    except Exception as exc:
+        return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+
+    if act == "search":
+        q = str(query or "").strip()
+        if not q:
+            return json.dumps({"ok": False, "error": "query_required"}, ensure_ascii=False)
+        try:
+            from evoflow.assets.search import search_entity_assets
+
+            res = search_entity_assets(
+                entity,
+                q,
+                path=_normalize_asset_rel(path, entity) or None,
+                kinds=str(kinds or "").strip() or None,
+                max_results=max(1, min(int(max_results or 12), 50)),
+                context_lines=1,
+                include_inbox=False,
+            )
+            # Compact for model: drop huge snippets slightly
+            matches = []
+            paths_to_touch: list[str] = []
+            for m in res.get("matches") or []:
+                snip = str(m.get("snippet") or "")
+                if len(snip) > 600:
+                    snip = snip[:599] + "…"
+                matches.append({**m, "snippet": snip})
+                p = str(m.get("path") or "").strip()
+                if p:
+                    paths_to_touch.append(p)
+            try:
+                from evoflow.assets.usage import touch_asset_usages
+
+                touch_asset_usages(entity, paths_to_touch)
+            except Exception:
+                logger.debug("assets search usage touch skipped", exc_info=True)
+            return json.dumps(
+                {
+                    "ok": True,
+                    "action": "search",
+                    "entityType": res.get("entityType"),
+                    "entityId": res.get("entityId"),
+                    "kinds": res.get("kinds"),
+                    "matches": matches,
+                    "truncated": res.get("truncated"),
+                    "hint": "Open 1–2 paths with assets(action=read). Cite with <evo-asset-citation>.",
+                },
+                ensure_ascii=False,
+            )
+        except ValueError as exc:
+            return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+        except Exception as exc:
+            logger.exception("assets search failed")
+            return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+
+    if act == "read":
+        rel = _normalize_asset_rel(path, entity)
+        if not rel:
+            return json.dumps({"ok": False, "error": "path_required"}, ensure_ascii=False)
+        try:
+            data = read_text_file(entity, rel)
+            try:
+                from evoflow.assets.usage import touch_asset_usage
+
+                touch_asset_usage(entity, str(data.get("path") or rel))
+            except Exception:
+                logger.debug("assets read usage touch skipped", exc_info=True)
+            body = str(data.get("content") or "")
+            if len(body) > 12000:
+                body = body[:11999] + "\n…(truncated)"
+            return json.dumps(
+                {
+                    "ok": True,
+                    "action": "read",
+                    "path": data.get("path"),
+                    "content": body,
+                    "size": data.get("size"),
+                },
+                ensure_ascii=False,
+            )
+        except FileNotFoundError:
+            return json.dumps({"ok": False, "error": "not_found", "path": rel}, ensure_ascii=False)
+        except Exception as exc:
+            return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+
+    if act == "list":
+        rel = _normalize_asset_rel(path, entity)
+        if not rel:
+            # Prefer memory/ when listing root — mirrors progressive disclosure
+            rel = "memory"
+        try:
+            data = list_tree(entity, rel)
+            return json.dumps({"ok": True, "action": "list", **data}, ensure_ascii=False)
+        except FileNotFoundError:
+            return json.dumps({"ok": False, "error": "not_found", "path": rel}, ensure_ascii=False)
+        except Exception as exc:
+            return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+
+    if act == "note":
+        text = str(content or "").strip()
+        # Search-box misuse: only fall back to query when it is not a write mode word.
+        if not text and str(query or "").strip().lower() not in ("append", "replace", ""):
+            text = str(query or "").strip()
+        if not text:
+            return json.dumps({"ok": False, "error": "content_required"}, ensure_ascii=False)
+        note_entity = entity
+        if note_entity.normalized().entity_type == "workspace":
+            return json.dumps(
+                {
+                    "ok": False,
+                    "error": "workspace_memory_disabled",
+                    "hint": "Workspace/project memory is disabled; write to employee or user assets instead.",
+                },
+                ensure_ascii=False,
+            )
+        try:
+            from evoflow.assets.ad_hoc_note import normalize_note_kind, write_ad_hoc_note
+
+            note_kind = normalize_note_kind(kind)
+            write_mode = _resolve_write_mode(mode, query)
+            raw_path = str(path or "").strip().replace("\\", "/").lstrip("/")
+            update_path = ""
+            slug_hint = ""
+            if raw_path and (
+                raw_path.startswith(("craft/", "memory/episodic/", "memory/journal/"))
+                or raw_path in ("memory/standing.md", "standing.md")
+            ):
+                update_path = "memory/standing.md" if raw_path == "standing.md" else raw_path
+                if update_path == "memory/standing.md" and write_mode != "replace":
+                    # Prefer append into standing unless model explicitly mode=replace.
+                    update_path = ""
+            else:
+                slug_hint = raw_path
+
+            if not note_kind and not re.match(
+                r"^\[(preference|process|experience|reflection|project)\]", text, re.I
+            ):
+                return json.dumps(
+                    {
+                        "ok": False,
+                        "error": "kind_required",
+                        "hint": "Set kind=preference|process|experience|reflection",
+                    },
+                    ensure_ascii=False,
+                )
+
+            data = write_ad_hoc_note(
+                note_entity,
+                text,
+                kind=note_kind,
+                mode=write_mode,
+                slug_hint=slug_hint,
+                update_path=update_path,
+            )
+            try:
+                from evoflow.agents.memory.standing_freeze import invalidate_standing_memory
+
+                tid = _ctx_get(getattr(runtime, "context", None), "thread_id")
+                if not tid:
+                    cfg = getattr(runtime, "config", None) or {}
+                    if isinstance(cfg, dict):
+                        conf = cfg.get("configurable") if isinstance(cfg.get("configurable"), dict) else {}
+                        tid = str(conf.get("thread_id") or "").strip()
+                invalidate_standing_memory(tid or None)
+            except Exception:
+                logger.debug("assets note: standing invalidate skipped", exc_info=True)
+            kind = str(data.get("kind") or "")
+            dest = {
+                "standing": "长期记忆 memory/standing.md",
+                "episodic": "过程 memory/episodic/",
+                "craft": "经验 craft/",
+                "journal": "反思 memory/journal/",
+            }.get(kind, data.get("path") or "")
+            verb = "已更新" if data.get("updated") else "已写入"
+            return json.dumps(
+                {
+                    "ok": True,
+                    "action": "note",
+                    "path": data.get("path"),
+                    "kind": kind,
+                    "tag": data.get("tag"),
+                    "updated": bool(data.get("updated")),
+                    "hint": f"{verb}{dest}。",
+                },
+                ensure_ascii=False,
+            )
+        except Exception as exc:
+            return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+
+    if act == "write":
+        rel = _normalize_asset_rel(path, entity)
+        text = str(content or "").strip()
+        if not rel:
+            return json.dumps({"ok": False, "error": "path_required"}, ensure_ascii=False)
+        if not text:
+            return json.dumps({"ok": False, "error": "content_required"}, ensure_ascii=False)
+        allowed = rel.startswith(("craft/", "memory/episodic/", "memory/journal/", "memory/standing")) or rel in (
+            "memory/standing.md",
+            "memory/MEMORY.md",
+            "profile/affect.md",
+        )
+        if not allowed:
+            return json.dumps(
+                {
+                    "ok": False,
+                    "error": "write_path_not_allowed",
+                    "hint": "write only craft / episodic / journal / standing / MEMORY.md / profile/affect.md",
+                },
+                ensure_ascii=False,
+            )
+        try:
+            from evoflow.assets.hub import write_text_file
+
+            data = write_text_file(entity, rel, text if text.endswith("\n") else text + "\n")
+            try:
+                from evoflow.agents.memory.standing_freeze import invalidate_standing_memory
+
+                tid = _ctx_get(getattr(runtime, "context", None), "thread_id")
+                if not tid:
+                    cfg = getattr(runtime, "config", None) or {}
+                    if isinstance(cfg, dict):
+                        conf = cfg.get("configurable") if isinstance(cfg.get("configurable"), dict) else {}
+                        tid = str(conf.get("thread_id") or "").strip()
+                invalidate_standing_memory(tid or None)
+            except Exception:
+                logger.debug("assets write: standing invalidate skipped", exc_info=True)
+            return json.dumps(
+                {
+                    "ok": True,
+                    "action": "write",
+                    "path": data.get("path") or rel,
+                    "updated": True,
+                    "hint": f"已覆盖写入 {rel}。",
+                },
+                ensure_ascii=False,
+            )
+        except Exception as exc:
+            return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+
+    if act == "profile":
+        dim = str(path or "").strip() or "USER.md"
+        if entity.normalized().entity_type != "user":
+            return json.dumps(
+                {"ok": False, "error": "profile_only_for_user_entity"},
+                ensure_ascii=False,
+            )
+        write_mode = _resolve_write_mode(mode, query)
+        text = str(content or "").strip()
+        if not text and str(query or "").strip().lower() not in ("append", "replace", ""):
+            text = str(query or "").strip()
+        if not text:
+            return json.dumps({"ok": False, "error": "content_required"}, ensure_ascii=False)
+        try:
+            from evoflow.assets.user_profile_dims import update_profile_dimension
+
+            data = update_profile_dimension(dimension=dim, content=text, mode=write_mode, entity=entity)
+            rel = f"profile/{data['filename']}"
+            return json.dumps(
+                {
+                    "ok": True,
+                    "action": "profile",
+                    "path": rel,
+                    "mode": data.get("mode"),
+                    "entityType": entity.entity_type,
+                    "entityId": entity.entity_id,
+                    "hint": "Profile updated; Tier-0 injection refreshes on next turn. Briefly tell user what you saved.",
+                },
+                ensure_ascii=False,
+            )
+        except ValueError as exc:
+            return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+        except Exception as exc:
+            logger.exception("assets profile failed")
+            return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+
+    if act == "affect":
+        # Lead/main → user vault affect；employee → employee vault.
+        affect_entity = entity
+        agent_code = _agent_from_runtime(runtime)
+        code_l = str(agent_code or "").strip().lower()
+        try:
+            from evoflow.assets.guidance import is_employee_agent_name
+            from evoflow.assets.paths import EntityRef
+
+            if code_l and code_l not in {"main", "lead_agent", "user", "default", ""} and is_employee_agent_name(
+                code_l
+            ):
+                affect_entity = EntityRef("employee", code_l).normalized()
+            elif affect_entity.normalized().entity_type != "user":
+                # Prefer the authenticated user bucket for main-agent 心境.
+                pid = _principal_from_runtime(runtime)
+                if pid:
+                    affect_entity = EntityRef("user", pid).normalized()
+                elif code_l and code_l not in {"main", "lead_agent", "user", "default", ""}:
+                    affect_entity = EntityRef("agent", code_l).normalized()
+        except Exception as exc:
+            return json.dumps({"ok": False, "error": f"bad_affect_entity:{exc}"}, ensure_ascii=False)
+        if affect_entity.normalized().entity_type not in ("employee", "agent", "user"):
+            return json.dumps(
+                {
+                    "ok": False,
+                    "error": "affect_entity_unsupported",
+                    "hint": "情感写在用户（主智能体）或员工的 profile/affect.md。",
+                },
+                ensure_ascii=False,
+            )
+        write_mode = _resolve_write_mode(mode, query)
+        text = str(content or "").strip()
+        if not text and str(query or "").strip().lower() not in ("append", "replace", ""):
+            text = str(query or "").strip()
+        if not text:
+            return json.dumps({"ok": False, "error": "content_required"}, ensure_ascii=False)
+        try:
+            from evoflow.assets.affect_mirror import write_affect_md
+
+            data = write_affect_md(affect_entity, text, mode=write_mode)
+            return json.dumps(
+                {
+                    "ok": True,
+                    "action": "affect",
+                    "path": data.get("path") or "profile/affect.md",
+                    "mode": data.get("mode"),
+                    "entityType": affect_entity.entity_type,
+                    "entityId": affect_entity.entity_id,
+                    "hint": "已更新情感 profile/affect.md；下一轮注入会读到。",
+                },
+                ensure_ascii=False,
+            )
+        except ValueError as exc:
+            return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+        except Exception as exc:
+            logger.exception("assets affect failed")
+            return json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False)
+
+    return json.dumps(
+        {
+            "ok": False,
+            "error": "unknown_action",
+            "hint": "Use action=search|read|list|note|write|profile|affect",
+        },
+        ensure_ascii=False,
+    )

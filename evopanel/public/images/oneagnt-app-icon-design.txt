@@ -1,0 +1,1 @@
+Generated with built-in image_gen. Prompt: Single Windows OneAgent icon; angular armored O core enclosing an A-shaped ivory/amber shard; graphite metal, amber illumination and ice-blue accent; transparent backdrop; clean silhouette; no text, green, lightning bolt or franchise emblem. Original generated PNG preserved. Standard platform resources exported with Tauri icon CLI.

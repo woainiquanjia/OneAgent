@@ -1,0 +1,59 @@
+"""ACP (Agent Client Protocol) agent configuration loaded from config.yaml."""
+
+import logging
+from collections.abc import Mapping
+
+from pydantic import BaseModel, Field
+
+logger = logging.getLogger(__name__)
+
+
+class ACPAgentConfig(BaseModel):
+    """Configuration for a single ACP-compatible agent."""
+
+    command: str = Field(description="Command to launch the ACP agent subprocess")
+    args: list[str] = Field(default_factory=list, description="Additional command arguments")
+    env: dict[str, str] = Field(default_factory=dict, description="Environment variables to inject into the agent subprocess. Values starting with $ are resolved from host environment variables.")
+    description: str = Field(description="Description of the agent's capabilities (shown in tool description)")
+    model: str | None = Field(default=None, description="Model hint passed to the agent (optional)")
+    auto_approve_permissions: bool = Field(
+        default=False,
+        description=(
+            "When True, EvoFlow automatically approves all ACP permission requests from this agent "
+            "(allow_once preferred over allow_always). When False (default), all permission requests "
+            "are denied — the agent must be configured to operate without requesting permissions."
+        ),
+    )
+
+
+_acp_agents: dict[str, ACPAgentConfig] = {}
+_acp_logged_signature: tuple[str, ...] | None = None
+
+
+def get_acp_agents() -> dict[str, ACPAgentConfig]:
+    """Get the currently configured ACP agents.
+
+    Returns:
+        Mapping of agent name -> ACPAgentConfig.  Empty dict if no ACP agents are configured.
+    """
+    return _acp_agents
+
+
+def load_acp_config_from_dict(config_dict: Mapping[str, Mapping[str, object]] | None) -> None:
+    """Load ACP agent configuration from a dictionary (typically from config.yaml).
+
+    ACP retired: entries in config.yaml are ignored (never loaded) so that
+    configuring acp_agents has no effect. Kept as a tolerant no-op so legacy
+    config.yaml files do not crash on the acp_agents key.
+
+    Args:
+        config_dict: Mapping of agent name -> config fields (ignored).
+    """
+    global _acp_agents, _acp_logged_signature
+    if config_dict:
+        logger.warning(
+            "ACP retired: ignoring %d acp_agents config entry/entries: %s",
+            len(config_dict),
+            sorted(str(k) for k in config_dict.keys()),
+        )
+    _acp_agents = {}

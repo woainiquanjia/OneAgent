@@ -1,0 +1,345 @@
+"""Organization Pack / 资源包 Gateway API — Phase 1."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import threading
+import time
+from urllib import request as urllib_request
+from typing import Any, Literal
+
+from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel, Field
+
+from evoflow.organizations.export import OrganizationExportError, export_organization
+from evoflow.organizations.installer import (
+    OrganizationInstallError,
+    install_organization,
+    preflight_organization,
+    uninstall_organization,
+)
+from evoflow.organizations.registry import get_org_instance, list_org_instances
+
+router = APIRouter(prefix="/api/organizations", tags=["organizations"])
+logger = logging.getLogger(__name__)
+
+
+class SourceSpec(BaseModel):
+    type: Literal["path", "zip_path", "zip_url", "market_path"] = "path"
+    path: str | None = None
+    url: str | None = None
+    repo: str | None = None
+
+
+class InstallOptions(BaseModel):
+    id_prefix: str = ""
+    conflict_policy: Literal["fail", "skip", "replace"] = "fail"
+
+
+class PreflightRequest(BaseModel):
+    source: SourceSpec
+    workspace_path: str | None = None
+    options: InstallOptions | None = None
+
+
+class InstallRequest(BaseModel):
+    source: SourceSpec
+    workspace_path: str | None = None
+    options: InstallOptions | None = None
+
+
+class UninstallOptions(BaseModel):
+    keep_primitives: bool = False
+    keep_workspace: bool = True
+    keep_vault_data: bool = True
+
+
+class UninstallRequest(BaseModel):
+    org_instance_id: str
+    options: UninstallOptions | None = None
+
+
+class ExportPackMeta(BaseModel):
+    id: str = "exported-pack"
+    name: str = "导出的资源包"
+    version: str = "1.0.0"
+    kind: str | None = None
+    description: str = ""
+
+
+class ExportInclude(BaseModel):
+    employee_codes: list[str] = Field(default_factory=list)
+    app_ids: list[str] = Field(default_factory=list)
+    agent_codes: list[str] = Field(default_factory=list)
+    skill_names: list[str] = Field(default_factory=list)
+    extension_ids: list[str] = Field(default_factory=list)
+    mcp_ids: list[str] = Field(default_factory=list)
+    vault_ids: list[str] = Field(default_factory=list)
+    include_vault_data: bool = False
+
+
+class ExportOutput(BaseModel):
+    dir: str
+    zip: bool = False
+    zip_path: str | None = None
+
+
+class ExportRequest(BaseModel):
+    pack: ExportPackMeta
+    include: ExportInclude
+    output: ExportOutput
+
+
+def _source_dict(src: SourceSpec) -> dict[str, Any]:
+    return {
+        "type": src.type,
+        "path": src.path,
+        "url": src.url,
+        "repo": src.repo,
+    }
+
+
+def _options_dict(opts: InstallOptions | None) -> dict[str, Any]:
+    if opts is None:
+        return {}
+    return opts.model_dump()
+
+
+@router.post("/preflight")
+async def api_preflight(body: PreflightRequest) -> dict[str, Any]:
+    return await asyncio.to_thread(
+        preflight_organization,
+        source=_source_dict(body.source),
+        workspace_path=body.workspace_path,
+        options=_options_dict(body.options),
+    )
+
+
+@router.post("/install")
+async def api_install(body: InstallRequest) -> dict[str, Any]:
+    try:
+        return await asyncio.to_thread(
+            install_organization,
+            source=_source_dict(body.source),
+            workspace_path=body.workspace_path,
+            options=_options_dict(body.options),
+        )
+    except OrganizationInstallError as e:
+        status = 422
+        raise HTTPException(
+            status_code=status,
+            detail={"ok": False, "error": str(e), "rolled_back": e.rolled_back},
+        ) from e
+
+
+@router.get("")
+@router.get("/")
+async def api_list(
+    status: str | None = Query("active", description="active|uninstalled|empty for all"),
+) -> dict[str, Any]:
+    st = None if status == "" else status
+    items = await asyncio.to_thread(list_org_instances, status=st)
+    return {"items": items, "count": len(items)}
+
+
+_market_catalog_cache: dict[str, Any] | None = None
+"""上次成功拉取的市场目录。外网 GitHub 不可达时兜底返回（stale-while-error），
+避免资源中心/插件市场每次打开都干等外网超时。"""
+
+_market_catalog_failed_until: float = 0.0
+"""负缓存：外网连续不可达时，5 分钟内直接返回空目录，不再每次干等超时。"""
+
+_MARKET_CATALOG_TIMEOUT_S = 8
+_MARKET_CATALOG_FAILURE_TTL_S = 300
+_MARKET_CATALOG_SUCCESS_TTL_S = 240
+_market_catalog_cached_at: float = 0.0
+_market_catalog_fetch_lock = threading.Lock()
+
+
+def _market_cache_path():
+    from evoflow.config.data_paths import resolve_data_base_dir
+
+    base = resolve_data_base_dir()
+    cache_dir = base / "cache"
+    try:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        return None
+    return cache_dir / "market-catalog.json"
+
+
+def _load_market_cache_from_disk() -> dict[str, Any] | None:
+    """跨进程/重启的市场目录缓存：外网不可达的机器首次打开也能秒回。"""
+    global _market_catalog_cache, _market_catalog_cached_at
+    if _market_catalog_cache:
+        return _market_catalog_cache
+    path = _market_cache_path()
+    if not path or not path.is_file():
+        return None
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and isinstance(data.get("packs"), list):
+            _market_catalog_cache = data
+            age_s = max(0.0, time.time() - path.stat().st_mtime)
+            _market_catalog_cached_at = time.monotonic() - age_s
+            return data
+    except Exception:
+        logger.debug("market catalog disk cache unreadable", exc_info=True)
+    return None
+
+
+def _save_market_cache_to_disk(data: dict[str, Any]) -> None:
+    path = _market_cache_path()
+    if not path:
+        return
+    try:
+        tmp = path.with_suffix(".tmp")
+        with tmp.open("w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+        tmp.replace(path)
+    except Exception:
+        logger.debug("market catalog disk cache write failed", exc_info=True)
+
+
+def _fetch_market_catalog(url: str) -> dict[str, Any]:
+    with urllib_request.urlopen(url, timeout=_MARKET_CATALOG_TIMEOUT_S) as resp:  # noqa: S310 — operator-configured URL
+        raw = resp.read().decode("utf-8", errors="replace")
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("catalog must be a JSON object")
+    data.setdefault("schema", 1)
+    data["source"] = url
+    data["configured"] = True
+    if not isinstance(data.get("packs"), list):
+        data["packs"] = []
+    return data
+
+
+async def _refresh_market_catalog(url: str) -> None:
+    global _market_catalog_cache, _market_catalog_cached_at, _market_catalog_failed_until
+    try:
+        data = await asyncio.to_thread(_fetch_market_catalog, url)
+        _market_catalog_cache = data
+        _market_catalog_cached_at = time.monotonic()
+        _market_catalog_failed_until = 0.0
+        await asyncio.to_thread(_save_market_cache_to_disk, data)
+    except Exception:
+        _market_catalog_failed_until = time.monotonic() + _MARKET_CATALOG_FAILURE_TTL_S
+        logger.debug("market catalog refresh failed; retaining cached catalog", exc_info=True)
+    finally:
+        _market_catalog_fetch_lock.release()
+
+
+@router.get("/market/catalog")
+async def api_market_catalog() -> dict[str, Any]:
+    """Return GitHub catalog.json (default public market; optional non-empty URL override)."""
+    from evoflow.organizations.fetch import market_catalog_url
+
+    url = market_catalog_url()
+    empty = {
+        "schema": 1,
+        "marketId": "evoflow-resource-market",
+        "packs": [],
+        "updatedAt": None,
+        "source": url or None,
+        "configured": bool(url),
+    }
+    if not url:
+        return empty
+
+    # 两个模块级缓存都在本函数读写；global 声明必须先于首次使用
+    # （负缓存分支在下方 try 之前就读 _market_catalog_cache）。
+    global _market_catalog_cache, _market_catalog_cached_at, _market_catalog_failed_until
+    now = time.monotonic()
+    cached = _market_catalog_cache or _load_market_cache_from_disk()
+    if cached and now - _market_catalog_cached_at < _MARKET_CATALOG_SUCCESS_TTL_S:
+        return dict(cached)
+    if now < _market_catalog_failed_until:
+        # 外网刚失败过：立即返回（优先上次成功目录，否则空目录），不等超时
+        if cached:
+            stale = dict(cached)
+            stale["stale"] = True
+            return stale
+        return empty
+
+    # Serve a usable stale catalog immediately and refresh it in the background.
+    # One process-wide fetch lock prevents simultaneous window/page opens from
+    # stampeding GitHub or consuming the gateway's worker pool.
+    if cached:
+        if _market_catalog_fetch_lock.acquire(blocking=False):
+            asyncio.create_task(_refresh_market_catalog(url), name="organization-market-refresh")
+        stale = dict(cached)
+        stale["stale"] = True
+        stale["refreshing"] = _market_catalog_fetch_lock.locked()
+        return stale
+
+    if not _market_catalog_fetch_lock.acquire(blocking=False):
+        # First cold fetch is already in flight. Recheck after a short yield;
+        # if it has not completed, return an empty catalog instead of opening
+        # another network request or tying up this request until timeout.
+        await asyncio.sleep(0.05)
+        cached = _market_catalog_cache or _load_market_cache_from_disk()
+        if cached:
+            stale = dict(cached)
+            stale["stale"] = True
+            stale["refreshing"] = True
+            return stale
+        return empty
+
+    try:
+        data = await asyncio.to_thread(_fetch_market_catalog, url)
+        _market_catalog_cache = data
+        _market_catalog_cached_at = time.monotonic()
+        _market_catalog_failed_until = 0.0
+        await asyncio.to_thread(_save_market_cache_to_disk, data)
+        return data
+    except Exception as e:
+        _market_catalog_failed_until = time.monotonic() + _MARKET_CATALOG_FAILURE_TTL_S
+        # 外网超时/失败：立即回退最近一次成功目录（内存 → 磁盘），页面照常打开
+        if cached:
+            stale = dict(cached)
+            stale["stale"] = True
+            return stale
+        raise HTTPException(
+            status_code=502,
+            detail=f"Failed to fetch market catalog: {e}",
+        ) from e
+    finally:
+        _market_catalog_fetch_lock.release()
+
+
+@router.get("/{org_instance_id}")
+async def api_get(org_instance_id: str) -> dict[str, Any]:
+    if org_instance_id in ("market",):
+        raise HTTPException(status_code=404, detail="Not found")
+    inst = await asyncio.to_thread(get_org_instance, org_instance_id)
+    if not inst:
+        raise HTTPException(status_code=404, detail=f"Organization not found: {org_instance_id}")
+    return inst
+
+
+@router.post("/uninstall")
+async def api_uninstall(body: UninstallRequest) -> dict[str, Any]:
+    try:
+        opts = body.options.model_dump() if body.options else {}
+        return await asyncio.to_thread(
+            uninstall_organization, body.org_instance_id, options=opts
+        )
+    except OrganizationInstallError as e:
+        raise HTTPException(status_code=404, detail=str(e)) from e
+
+
+@router.post("/export")
+async def api_export(body: ExportRequest) -> dict[str, Any]:
+    try:
+        return await asyncio.to_thread(
+            export_organization,
+            pack=body.pack.model_dump(),
+            include=body.include.model_dump(),
+            output=body.output.model_dump(),
+        )
+    except OrganizationExportError as e:
+        raise HTTPException(status_code=422, detail={"ok": False, "error": str(e)}) from e

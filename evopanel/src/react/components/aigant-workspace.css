@@ -1,0 +1,81 @@
+.evo-home-dashboard { --aigant-accent:#4263eb; background:var(--bg-primary,#101820); }
+.evo-home-dashboard .evo-home-card { border-radius:16px; border:1px solid color-mix(in srgb,var(--text-primary,#ddd) 12%,transparent); box-shadow:0 8px 28px #0000000a; }
+.evo-home-dashboard .evo-home-card__head { border-bottom:1px solid #4263eb22; padding-bottom:12px; }
+.aigant-product-header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:center; padding:24px; margin-bottom:20px; border:1px solid #4263eb44; border-radius:18px; background:linear-gradient(120deg,#4263eb19,transparent); }
+.aigant-product-header h1 { margin:0 0 8px; font-size:26px; letter-spacing:-.6px; }
+.aigant-product-header p { margin:0; opacity:.7; font-size:13px; }
+.aigant-product-header span { font-size:12px; padding:7px 12px; border:1px solid #4263eb55; border-radius:20px; }
+.aigant-diagnostics { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px; margin-bottom:24px; border:1px solid #4263eb44; border-radius:16px; }
+.aigant-diagnostics h2 { font-size:15px; margin:0 0 8px; }
+.aigant-diagnostics p { font-size:13px; margin:0; max-width:640px; line-height:1.7; }
+.aigant-diagnostics-actions { display:flex; align-items:center; gap:16px; font-size:13px; }
+.aigant-diagnostics button { background:#3157d5; color:white; padding:10px 16px; border:0; border-radius:8px; cursor:pointer; }
+.aigant-diagnostics button:disabled { opacity:.6; cursor:wait; }
+.aigant-diagnostics a { color:inherit; }
+
+.aigant-command-deck { margin:8px 0 24px; padding:28px 32px 32px; border-radius:24px; color:#eef2fa; background:#182235; border:1px solid #36445f; }
+.aigant-deck-heading,.aigant-wordmark,.aigant-deck-content { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.aigant-wordmark { justify-content:flex-start; gap:12px; }
+.aigant-wordmark>span { display:grid; place-items:center; width:40px; height:40px; border-radius:12px; color:#182235; background:#b8cbff; font-size:25px; font-weight:800; }
+.aigant-wordmark strong { display:block; letter-spacing:3px; font-size:15px; }
+.aigant-wordmark small { display:block; margin-top:3px; color:#aebbd1; font-size:11px; }
+.aigant-release { font-size:11px; color:#c3cde0; border:1px solid #465573; padding:6px 10px; border-radius:6px; }
+.aigant-deck-content { margin-top:36px; align-items:stretch; }
+.aigant-kicker { color:#b8cbff; font-size:12px; letter-spacing:2px; margin:0 0 14px; }
+.aigant-deck-content h2 { font-size:clamp(25px,3vw,40px); line-height:1.3; letter-spacing:-1px; margin:0; font-weight:600; }
+.aigant-deck-content em { color:#b8cbff; font-style:normal; }
+.aigant-deck-description { color:#aebbd1; max-width:350px; font-size:13px; line-height:1.8; margin:18px 0 0; }
+.aigant-launchpad { flex:0 1 380px; display:grid; gap:8px; align-content:center; }
+.aigant-launchpad a { display:flex; gap:14px; align-items:center; padding:16px; border:1px solid #465573; border-radius:12px; color:#eef2fa; text-decoration:none; background:#ffffff05; transition:background .15s,border-color .15s; }
+.aigant-launchpad a:hover { background:#ffffff0e; border-color:#b8cbff; }
+.aigant-launchpad a:focus-visible { outline:2px solid #b8cbff; outline-offset:3px; }
+.aigant-launchpad a>span:nth-last-child(2) { flex:1; }
+.aigant-launchpad strong,.aigant-launchpad small { display:block; }
+.aigant-launchpad strong { font-size:14px; font-weight:600; }
+.aigant-launchpad small { font-size:11px; color:#aebbd1; margin-top:5px; }
+.aigant-launch-number { font-size:10px; color:#99aac7; }
+.react-chat-aside-toolbar { padding:20px 16px; border-bottom:1px solid #80808020; }
+.react-chat-aside-primary { padding:12px 10px; display:grid; gap:5px; }
+.react-chat-aside-nav-item { border-radius:10px; min-height:42px; }
+.evo-home-dashboard .evo-home-tabseg { padding:4px; border-radius:10px; }
+@media(max-width:760px) { .aigant-command-deck { padding:20px; border-radius:16px; } .aigant-deck-content { flex-direction:column; margin-top:24px; } .aigant-launchpad { flex:auto; } .aigant-release { max-width:130px; } }
+/* Aigant blue-and-white visual direction */
+.aigant-command-deck { position:relative; overflow:hidden; background:#f5f8ff; color:#182642; border:1px solid #dae5fa; box-shadow:0 10px 30px #355dc008; }
+.aigant-wordmark>span { color:white; background:#345ee8; }
+.aigant-wordmark small,.aigant-deck-description { color:#5c6f8c; }
+.aigant-release { color:#526785; border-color:#d5e0f4; background:white; }
+.aigant-kicker,.aigant-deck-content em { color:#345ee8; }
+.aigant-launchpad a { color:#203251; background:white; border-color:#dce5f5; }
+.aigant-launchpad a:hover { background:#eaf1ff; border-color:#7e9ef5; }
+.aigant-launchpad small,.aigant-launch-number { color:#647899; }
+.aigant-launchpad a:focus-visible { outline-color:#345ee8; }
+.aigant-deck-content { position:relative; }
+.aigant-deck-content>div:first-child { position:relative; padding-right:125px; }
+.aigant-mascot { position:absolute; width:145px; height:145px; object-fit:contain; right:-12px; bottom:-16px; pointer-events:none; user-select:none; }
+.aigant-diagnostics { background:#f7faff; color:#203251; border-color:#dce5f5; }
+.aigant-diagnostics button { background:#345ee8; }
+@media(max-width:1050px) { .aigant-deck-content>div:first-child { padding-right:0; } .aigant-mascot { position:static; width:100px; height:100px; margin-top:8px; } }
+/* Blue-white workspace layout, with a separate welcome and navigation tier. */
+.aigant-command-deck { padding:0; background:#fff; border-color:#e3eaf7; border-radius:22px; }
+.aigant-deck-heading { padding:18px 26px; border-bottom:1px solid #edf1f8; }
+.aigant-welcome { display:grid; grid-template-columns:minmax(0,1fr) 260px; align-items:center; padding:30px 36px; gap:24px; background:linear-gradient(110deg,#f6f9ff,#edf4ff); }
+.aigant-welcome h2 { margin:10px 0 16px; font-size:clamp(26px,3vw,38px); line-height:1.35; color:#182642; letter-spacing:-1px; }
+.aigant-welcome h2 em { font-style:normal; color:#345ee8; }
+.aigant-welcome-copy>p:not(.aigant-kicker) { color:#63718b; font-size:13px; line-height:1.9; }
+.aigant-welcome-link { display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:#345ee8; text-decoration:none; font-weight:600; }
+.aigant-companion { position:relative; display:flex; flex-direction:column; align-items:center; isolation:isolate; }
+.aigant-companion img { object-fit:contain; width:210px; height:210px; z-index:1; }
+.aigant-companion-caption { font-size:12px; color:#526786; background:white; border:1px solid #e0e9fc; padding:9px 14px; border-radius:14px 14px 2px 14px; transform:rotate(3deg); }
+.aigant-companion-orbit { position:absolute; width:185px; height:25px; border-radius:50%; background:#dce7ff; bottom:0; z-index:-1; }
+.aigant-shortcuts { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px; background:#eaf0fa; border-top:1px solid #eaf0fa; }
+.aigant-shortcuts a { display:flex; align-items:center; gap:10px; padding:20px 14px; text-decoration:none; background:white; color:#263857; min-width:0; }
+.aigant-shortcuts a:hover { background:#f4f7ff; }
+.aigant-shortcuts a:focus-visible,.aigant-welcome-link:focus-visible { outline:2px solid #345ee8; outline-offset:-3px; }
+.aigant-shortcut-icon { display:grid; place-items:center; color:#345ee8; background:#edf3ff; border-radius:10px; width:36px; height:36px; flex-shrink:0; }
+.aigant-shortcuts strong,.aigant-shortcuts small { display:block; }
+.aigant-shortcuts strong { font-size:13px; }
+.aigant-shortcuts small { color:#7c89a0; font-size:10px; margin-top:5px; }
+.aigant-shortcut-arrow { margin-left:auto; flex-shrink:0; color:#8a9bb8; }
+.evo-home-dashboard .evo-home-composer { border:1px solid #b8cdfa; border-radius:18px; box-shadow:0 6px 24px #345ee80b; }
+@media(max-width:1100px) { .aigant-shortcuts { grid-template-columns:repeat(3,minmax(0,1fr)); } .aigant-shortcut-arrow { display:none; } }
+@media(max-width:700px) { .aigant-welcome { padding:22px; grid-template-columns:minmax(0,1fr) 120px; gap:8px; } .aigant-companion img { width:120px; height:140px; } .aigant-companion-caption { display:none; } .aigant-companion-orbit { width:100px; } .aigant-shortcuts { grid-template-columns:repeat(2,minmax(0,1fr)); } .aigant-deck-heading { padding:16px; } }

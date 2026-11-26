@@ -1,0 +1,512 @@
+/* Use the selected artwork itself as a raster atlas, with live controls above it. */
+.lighthouse-reference-mark {display:block;width:33px;height:28px;background:url('/images/oneagnt-workbench-reference.png') -24px -10px / 1672px 941px no-repeat;}
+.evo-home-dashboard .oneagnt-lighthouse-hero {background-image:url('/images/oneagnt-workbench-reference.png')!important;background-size:152.69% auto!important;background-position:38.13% 6.79%!important;min-height:234px!important;padding:0!important;}
+.evo-home-dashboard .oneagnt-lighthouse-hero :is(h2,p) {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.evo-home-dashboard .oneagnt-commander .lighthouse-reference-portrait {padding:0!important;width:100%;aspect-ratio:352/315;background:url('/images/oneagnt-workbench-reference.png') 100% 7.67% / 475% auto no-repeat;}
+.evo-home-dashboard .lighthouse-empty>svg {width:310px;height:95px;stroke:transparent;background:url('/images/oneagnt-workbench-reference.png') -420px -667px / 1672px 941px no-repeat;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-dashboard__inner {padding:0!important;grid-template-columns:minmax(0,1fr) 350px!important;}
+.evo-home-dashboard .oneagnt-lighthouse-hero::before,.evo-home-dashboard .oneagnt-lighthouse-hero::after {display:none!important;}
+@media(max-width:1150px) {.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-dashboard__inner {grid-template-columns:minmax(0,1fr)!important;}.evo-home-dashboard .oneagnt-lighthouse-hero {min-height:0!important;aspect-ratio:1095/234;}.evo-home-dashboard .oneagnt-context-rail {max-width:100%;}.lighthouse-reference-portrait {max-height:315px;}}
+
+.evo-home-dashboard .oneagnt-commander .lighthouse-assistant-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.lighthouse-reference-wave {height:46px;margin:0 0 8px;background:url('/images/oneagnt-workbench-reference.png') -1344px -366px / 1672px 941px no-repeat;}
+.evo-home-dashboard .oneagnt-lighthouse-hero {min-height:0!important;aspect-ratio:1095/234;}
+.evo-home-dashboard .lighthouse-lower {min-height:250px;}
+.evo-home-dashboard .lighthouse-empty {box-sizing:border-box;min-height:0;height:173px;padding:8px;gap:5px;}
+.evo-home-dashboard .lighthouse-empty>svg {flex-shrink:0;height:95px;}
+.evo-home-dashboard .lighthouse-lower h2 {height:36px;box-sizing:border-box;padding:4px 14px;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-composer__input {font-family:'Microsoft YaHei',sans-serif!important;font-size:22px!important;border:1px solid #848278!important;border-radius:2px;padding:10px 18px!important;}
+.evo-home-dashboard .lighthouse-tabs button {padding:7px 0;}
+.evo-home-dashboard .lighthouse-resources>a {padding:10px 15px;margin:18px 16px;}
+@media(min-width:1151px) {
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) .evo-home-dashboard:not(.evo-home-dashboard--overview) {margin-left:-24px!important;margin-right:-24px!important;width:calc(100% + 48px)!important;max-width:none!important;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {height:84px;box-sizing:border-box;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi {height:70px!important;min-height:0!important;box-sizing:border-box;}
+}
+
+.evo-home-dashboard .oneagnt-commander h2 {display:none!important;}
+.evo-home-dashboard .oneagnt-commander>div:not(.lighthouse-reference-portrait):not(:has(.lighthouse-reference-wave))::before {content:"";display:block;height:46px;margin-bottom:8px;background:url("/images/oneagnt-workbench-reference.png") -1344px -366px / 1672px 941px no-repeat;}
+
+/* Original panel-edge artwork, clipped to the frame; content remains live. */
+.evo-home-dashboard .lighthouse-lower>section,.evo-home-dashboard .lighthouse-actions button {position:relative;}
+.evo-home-dashboard .lighthouse-lower>section::after {content:"";position:absolute;inset:0;pointer-events:none;background:url('/images/oneagnt-workbench-reference.png') 23.43% 83.74% / 254.88% 373.41% no-repeat;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,8px 8px,8px calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 8px,8px 8px);}
+.evo-home-dashboard .lighthouse-actions button::after {content:"";position:absolute;inset:0;pointer-events:none;background:url('/images/oneagnt-workbench-reference.png') 18.08% 57% / 477.71% 1517.74% no-repeat;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,7px 7px,7px calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 7px,7px 7px);}
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-primary {padding-top:64px!important;}
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-nav-item {font-size:19px!important;}
+.evo-home-dashboard .lighthouse-actions button>span {font-size:20px!important;}
+.evo-home-dashboard .lighthouse-resources a>span {font-size:20px!important;}
+
+/* Header typography measured against the selected 1672px reference. */
+.evo-home-dashboard .lighthouse-titlebar {gap:35px;height:48px;padding:0 25px;}
+.evo-home-dashboard .lighthouse-titlebar strong {flex:0 0 202px;gap:10px;font-family:'Segoe UI','Microsoft YaHei',sans-serif!important;font-size:26px!important;font-weight:600;line-height:32px;letter-spacing:-.4px;}
+.evo-home-dashboard .lighthouse-titlebar>span {font-family:'Microsoft YaHei','Segoe UI',sans-serif!important;font-size:22px!important;font-weight:600;line-height:30px;white-space:nowrap;}
+.evo-home-dashboard .lighthouse-titlebar small {font-family:'Segoe UI',sans-serif!important;font-size:13px!important;font-weight:400;line-height:20px;color:#b8b8b5;letter-spacing:.15px;}
+.evo-home-dashboard .lighthouse-titlebar input {font-family:'Microsoft YaHei','Segoe UI',sans-serif!important;font-size:16px!important;}
+.evo-home-dashboard .lighthouse-titlebar>a {font-size:16px!important;}
+@media(max-width:1150px) {.evo-home-dashboard .lighthouse-titlebar strong {flex-basis:auto;}}
+@media(max-width:650px) {.evo-home-dashboard .lighthouse-titlebar {padding:0 12px;gap:15px;}.evo-home-dashboard .lighthouse-titlebar strong {font-size:20px!important;}}
+
+/* Restore native desktop controls and the reference telemetry footer. */
+.evo-home-dashboard .lighthouse-titlebar {gap:24px;padding-right:4px;}
+.evo-home-dashboard .lighthouse-titlebar strong {flex-basis:213px;}
+.evo-home-dashboard .lighthouse-titlebar input {width:clamp(180px,23vw,384px);min-width:120px;}
+.lighthouse-account {position:relative;flex-shrink:0;border-left:1px solid #67655d;padding-left:24px;color:#eee9df;font-size:16px;}
+.lighthouse-account summary {list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap;}
+.lighthouse-account summary::-webkit-details-marker {display:none;}
+.lighthouse-account>div {position:absolute;right:0;top:36px;width:180px;padding:8px;background:#292a28;border:1px solid #706b5c;box-shadow:0 8px 24px #0008;}
+.lighthouse-account a {display:block;padding:10px;color:#eee9df;text-decoration:none;}
+.lighthouse-account a:hover {background:#444034;}
+.evo-home-dashboard .lighthouse-titlebar .ep-window-controls {position:static!important;display:flex;align-items:center;flex-shrink:0;margin:0 0 0 4px;border-left:1px solid #67655d;}
+.evo-home-dashboard .lighthouse-titlebar .ep-window-controls-btn {width:44px;height:46px;background:transparent;color:#eee9df;border:0;cursor:pointer;}
+.evo-home-dashboard .lighthouse-titlebar .ep-window-controls-icon {width:18px;height:18px;}
+.evo-home-dashboard .lighthouse-titlebar .ep-window-controls-btn:hover {background:#494941;}
+.evo-home-dashboard .lighthouse-titlebar .ep-window-controls-btn--close:hover {background:#b33932;}
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {position:relative;grid-template-columns:200px repeat(5,minmax(0,1fr))!important;}
+.lighthouse-telemetry-label {display:flex;align-items:flex-start;gap:12px;padding:10px;color:#eee9df;}
+.lighthouse-telemetry-label b {font-size:20px;color:#dc9a39;}.lighthouse-telemetry-label span {font-size:14px;font-weight:600;white-space:nowrap;}.lighthouse-telemetry-label small {display:block;font-size:10px;color:#aaa89f;font-weight:400;margin-top:5px;}
+.evo-home-dashboard .evo-home-kpi-grid::after {content:"";position:absolute;inset:0;pointer-events:none;background:url('/images/oneagnt-workbench-reference.png') 97.48% 98.71% / 116.6% 1107% no-repeat;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,7px 7px,7px calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 7px,7px 7px);}
+.evo-home-dashboard .lighthouse-more {grid-row:6!important;margin:0!important;background:#252624;border:1px solid #514f46;}
+.evo-home-dashboard .lighthouse-more>summary {display:flex;align-items:center;justify-content:space-between;padding:10px 16px;font-size:13px;list-style:none;}
+.evo-home-dashboard .lighthouse-more>summary::-webkit-details-marker {display:none;}
+.lighthouse-more[open]>summary svg {transform:rotate(180deg);}
+.lighthouse-footer-content {padding:16px;display:grid;gap:12px;}
+.lighthouse-footer-content .evo-home-header {margin:0!important;}.lighthouse-footer-content .oneagnt-diagnostics-details {grid-row:auto!important;}
+.evo-home-dashboard .lighthouse-more>.evo-home-row {margin:16px;}
+@media(max-width:1150px) {.evo-home-dashboard .lighthouse-titlebar strong {flex-basis:auto;}.evo-home-dashboard .lighthouse-titlebar {gap:14px;}.lighthouse-account {padding-left:12px;}.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {height:auto;grid-template-columns:repeat(3,minmax(0,1fr))!important;}.lighthouse-telemetry-label {grid-column:1/-1;}}
+@media(max-width:650px) {.evo-home-dashboard .lighthouse-titlebar {gap:8px;}.lighthouse-account {font-size:13px;padding-left:8px;}.evo-home-dashboard .lighthouse-titlebar .ep-window-controls-btn {width:30px;}.evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+.evo-home-dashboard .lighthouse-footer-content {display:flex!important;flex-direction:column;gap:12px;}
+.evo-home-dashboard .lighthouse-footer-content>.evo-home-header {min-height:0;}
+
+.evo-home-dashboard:not(.evo-home-dashboard--overview) .lighthouse-more {grid-column:1 / -1!important;width:100%!important;max-width:none!important;box-sizing:border-box;}
+
+/* Shared graphite/ivory/amber palette across every route and portal. */
+html[data-theme="dark"] {
+ color-scheme:dark;
+ --bg-primary:#202121!important;--bg-secondary:#292a29!important;--bg-tertiary:#30312f!important;--bg-card:#292a29!important;--bg-card-hover:#363730!important;--bg-elevated:#30312f!important;--bg-app:#202121!important;--bg-surface:#292a29!important;--bg-hover:#38382f!important;--bg-active:#494338!important;
+ --text-primary:#eee9df!important;--text-secondary:#bfb9ad!important;--text-tertiary:#aaa599!important;--text-inverse:#202121!important;--text-link:#e5b66e!important;--text-link-hover:#f4d1a0!important;
+ --border-primary:#55564e!important;--border-secondary:#41433c!important;--border-default:#55564e!important;--border-color:#55564e!important;--border-focus:#d99432!important;
+ --accent:#d99432!important;--accent-primary:#d99432!important;--accent-secondary:#d99432!important;--accent-hover:#e8ad55!important;--accent-muted:#d9943226!important;--brand-primary:#d99432!important;
+ --chrome-bg:#222322!important;--color-background:#202121!important;--color-panel:#292a29!important;--color-header:#252624!important;--color-sidebar:#222322!important;--color-border:#55564e!important;--color-hover:#38382f!important;--color-selected:#494338!important;--color-surface:#292a29!important;--chat-canvas:#202121!important;--page-canvas:#202121!important;
+ --surface-raised-bg:#292a29!important;--surface-sunken-bg:#202121!important;--chat-ai-fg:#eee9df!important;--chat-ai-muted:#bfb9ad!important;
+}
+html[data-theme="dark"] :is(#app,#main-col,#content,#chat-persistent-host,#app-shell-aside) {background-color:#222322!important;color:var(--text-primary);}
+html[data-theme="dark"] #app-shell-aside .react-chat-aside-nav-item {color:#eee9df;box-shadow:none;border-radius:2px;}
+html[data-theme="dark"] #app-shell-aside .react-chat-aside-nav-item.active {background:#494338!important;color:#fff1da!important;border-left:3px solid #d99432;box-shadow:none;}
+html[data-theme="dark"] #app-shell-aside .react-chat-aside-nav-item:focus-visible {outline-color:#d99432;}
+html[data-theme="dark"] :is(.page,.page-content,.react-chat-conversation-col,.react-chat-main-body,.react-chat-messages-wrap) {background-color:var(--bg-primary);color:var(--text-primary);}
+html[data-theme="dark"] :is(.card,.modal,.react-chat-modal-card,.config-section,.model-card,.skill-card,.tasks-page-header,.tasks-toolbar,.cron-header,.cron-bar,.ko-hero,.ext-hero,.react-chat-picker-card) {background-color:var(--bg-card)!important;color:var(--text-primary);border-color:var(--border-primary)!important;box-shadow:none;}
+html[data-theme="dark"] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select) {background-color:var(--bg-tertiary);color:var(--text-primary);border-color:var(--border-primary);}
+html[data-theme="dark"] :is(input,textarea)::placeholder {color:var(--text-tertiary);}
+html[data-theme="dark"] :is(.btn-primary,.button-primary) {background:#dfd0b8!important;color:#202121!important;border-color:#eee0c9!important;}
+html[data-theme="dark"] :is(.btn-secondary,.btn-ghost) {background:#30312f;color:#eee9df;border-color:#55564e;}
+html[data-theme="dark"] :is(.model-card--primary,.react-chat-picker-card.is-active) {border-color:#d99432!important;box-shadow:inset 0 0 0 1px #d9943255!important;}
+html[data-theme="dark"] .oneagnt-page-kicker {background:#d9943226;color:#e5b66e;}
+
+/* Shared navigation geometry; the menu and recent conversations scroll independently. */
+html body #app #app-shell-aside.shell-aside-host {width:218px!important;min-width:218px!important;display:flex;flex-direction:column;overflow:hidden;background:#222322;}
+html body #app #app-shell-aside .react-chat-aside-toolbar {visibility:visible!important;flex:0 0 64px;min-height:64px;padding:12px;box-sizing:border-box;border-bottom:1px solid #41433c;}
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-toolbar {margin-top:48px;flex-basis:42px;min-height:42px;padding:6px 12px;}
+html body #app #app-shell-aside .react-chat-aside-brand {min-width:0;gap:8px;}
+html body #app #app-shell-aside .react-chat-aside-brand-logo {flex:0 0 33px;width:33px;height:28px;border-radius:0;}
+html body #app #app-shell-aside .react-chat-aside-toolbar-title {font-size:16px!important;font-weight:600;max-width:none!important;}
+html body #app #app-shell-aside .react-chat-aside-version {display:none;}
+html body #app #app-shell-aside .react-chat-aside-primary {flex:1 1 auto!important;min-height:0!important;max-height:none!important;padding:8px!important;gap:2px!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#777161 transparent;}
+html body #app #app-shell-aside .shell-aside-nav-more,html body #app #app-shell-aside .shell-aside-nav-more-body {display:contents!important;}
+html body #app #app-shell-aside .shell-aside-nav-more-toggle {display:none!important;}
+html body #app #app-shell-aside .react-chat-aside-nav-item {flex:0 0 38px!important;min-height:38px!important;height:38px!important;margin:0!important;padding:8px 12px!important;gap:12px;font-size:15px!important;line-height:20px;border-radius:2px!important;box-sizing:border-box;box-shadow:none;}
+html body #app #app-shell-aside .react-chat-aside-nav-ic {display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;color:#b9b5a9;}
+html body #app #app-shell-aside .react-chat-aside-nav-ic svg {width:20px!important;height:20px!important;stroke-width:1.6;}
+html body #app #app-shell-aside .react-chat-aside-nav-item.active .react-chat-aside-nav-ic {color:#e1aa54;}
+html body #app #app-shell-aside .shell-aside-recent {flex:0 1 18vh!important;min-height:90px;max-height:180px;overflow:auto;}
+html body #app #app-shell-aside .shell-aside-bottom-bar {flex:0 0 44px;min-height:44px;padding:4px 8px;border-top:1px solid #55564e;}
+html body #app #app-shell-aside .shell-footer-icon-btn {width:28px;min-width:28px;height:30px;}
+html body #app #app-shell-aside.shell-aside-host.collapsed:not(.is-hover-expanded) {width:64px!important;min-width:64px!important;}
+html body #app #app-shell-aside.collapsed:not(.is-hover-expanded) :is(.react-chat-aside-nav-label,.react-chat-aside-toolbar-title,.react-chat-aside-brand-logo,.shell-aside-recent,.shell-aside-account-mount,.shell-aside-notify-mount) {display:none!important;}
+html body #app #app-shell-aside.collapsed:not(.is-hover-expanded) .react-chat-aside-toolbar {justify-content:center;}
+html body #app #app-shell-aside.collapsed:not(.is-hover-expanded) .react-chat-aside-nav-item {justify-content:center;padding:8px!important;}
+html body #app #app-shell-aside.collapsed:not(.is-hover-expanded) .shell-aside-bottom-bar {flex-wrap:wrap;flex-basis:76px;justify-content:center;}
+html body .evo-home-dashboard .evo-home-btn--send {background:#dfd0b8!important;color:#202121!important;border-color:#eee0c9!important;}
+html body .evo-home-dashboard .evo-home-btn--send:disabled {opacity:.55;cursor:wait;}
+html[data-theme="dark"] #content>.page {padding:24px;max-width:1600px;margin:0 auto;min-width:0;box-sizing:border-box;}
+html[data-theme="dark"] :is(.page-header,.tasks-page-header,.cron-header,.ko-hero,.ext-hero) {gap:16px;flex-wrap:wrap;}
+html[data-theme="dark"] :is(.page-title,.page-header h1) {font-size:24px;line-height:1.3;}
+html[data-theme="dark"] :is(.btn,.filter-dropdown-btn) {min-height:32px;}
+html[data-theme="dark"] :is(.react-chat-modal-card,.modal) {max-width:calc(100vw - 32px);max-height:calc(100dvh - 48px);}
+html[data-theme="dark"] .react-chat-modal-overlay {backdrop-filter:blur(4px);}
+html[data-theme="dark"] :is(.guide-step-number,.help-tab.active) {background:#494338;color:#e1aa54;}
+@media(max-width:900px) {html[data-theme="dark"] #content>.page {padding:16px;}html body #app #app-shell-aside .shell-aside-recent {max-height:120px;}}
+@media(prefers-reduced-motion:reduce) {html body #app #app-shell-aside *,html body .evo-home-dashboard * {animation:none!important;transition:none!important;}}
+
+/* Keep knowledge screens on the shared industrial palette. */
+html[data-theme="dark"] .knowledge-owned-page {
+--kb-bg:var(--bg-primary)!important;
+--kb-bg-secondary:var(--bg-secondary)!important;
+--kb-panel:var(--bg-card)!important;
+--kb-panel-hover:var(--bg-card-hover)!important;
+--kb-border:var(--border-primary)!important;
+--kb-border-active:var(--accent)!important;
+--kb-text-primary:var(--text-primary)!important;
+--kb-text-secondary:var(--text-secondary)!important;
+--kb-text-muted:var(--text-tertiary)!important;
+--kb-blue:var(--accent)!important;
+--kb-cyan:var(--accent)!important;
+--kb-purple:var(--accent)!important;
+--kb-card-bg:var(--bg-card)!important;
+--kb-input-bg:var(--bg-tertiary)!important;
+--kb-elevated:var(--bg-secondary)!important;
+--kb-nav-bg:var(--bg-tertiary)!important;
+--kb-nav-active:var(--accent-muted)!important;
+--kb-side:var(--bg-secondary)!important;
+--kb-drawer:var(--bg-card)!important;
+--kb-code-bg:var(--bg-tertiary)!important;
+--kb-code-inline:var(--accent-muted)!important;
+--kb-quote-bg:var(--accent-muted)!important;
+--kb-card-shadow:none!important;--kb-glow:none!important;--kb-grad:#dfd0b8!important;--kb-on-accent:#202121!important;--kb-hero-grad-a:transparent!important;--kb-hero-grad-b:transparent!important;--ko-accent-2:var(--accent)!important;--ko-line-soft:var(--border-secondary)!important;--ko-hover:var(--accent-muted)!important;--ko-thead:var(--bg-tertiary)!important;--ko-accent-soft:var(--accent-muted)!important;
+}
+
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside.shell-aside-host.collapsed:not(.is-hover-expanded),html body #app #app-shell-aside.shell-aside-host.collapsed:not(.is-hover-expanded) {width:64px!important;min-width:64px!important;max-width:64px!important;flex-basis:64px!important;}
+html body #app #app-shell-aside.shell-aside-host:not(.collapsed) {max-width:218px!important;flex-basis:218px!important;}
+
+html body #app #app-shell-aside.shell-aside-host.collapsed .react-chat-aside-toolbar {display:flex!important;visibility:visible!important;opacity:1!important;}
+html body #app #app-shell-aside.shell-aside-host.collapsed #shell-aside-collapse {display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;width:30px!important;height:30px!important;}
+
+html body #app #app-shell-aside .react-chat-aside-brand-logo.lighthouse-reference-mark {filter:none!important;opacity:1!important;background-color:transparent!important;}
+
+/* Workbench chrome correction and restrained interaction motion. */
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-brand {display:none!important;}
+html body:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-toolbar {justify-content:flex-end!important;}
+html body #app #chat-persistent-host .evo-home-dashboard:not(.evo-home-dashboard--overview) {margin:0!important;width:100%!important;max-width:100%!important;}
+html body #app #chat-persistent-host .evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-btn--send,html body #app #chat-persistent-host .evo-home-dashboard:not(.evo-home-dashboard--overview) .evo-home-btn--send :is(span,svg) {color:#202121!important;}
+.xm-edge-wrap:not(:hover):not(:focus-within) .xm-edge-coach {visibility:hidden;opacity:0;pointer-events:none;}
+@keyframes oneagnt-panel-enter {from {opacity:0;transform:translateY(7px);}to {opacity:1;transform:translateY(0);}}
+@keyframes oneagnt-loading-border {0%,100% {border-color:#55564e;}50% {border-color:#b78b48;}}
+@media(prefers-reduced-motion:no-preference) {
+ #chat-persistent-host:not([hidden]) .evo-home-dashboard__inner>:is(.oneagnt-lighthouse-hero,.evo-home-composer,.lighthouse-actions,.lighthouse-lower,.oneagnt-context-rail,.evo-home-kpi-grid,.lighthouse-more) {animation:oneagnt-panel-enter .28s ease-out backwards;}
+ #chat-persistent-host:not([hidden]) .lighthouse-actions {animation-delay:40ms;}
+ #chat-persistent-host:not([hidden]) .lighthouse-lower {animation-delay:70ms;}
+ #chat-persistent-host:not([hidden]) .evo-home-kpi-grid {animation-delay:100ms;}
+ .evo-home-dashboard :is(.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-employee-row,.oneagnt-commander button,.evo-home-kpi,.evo-home-btn),#app-shell-aside .react-chat-aside-nav-item {transition:transform .16s ease,border-color .16s ease,background-color .16s ease,color .16s ease;}
+ .evo-home-dashboard :is(.lighthouse-actions button,.lighthouse-resources>a,.oneagnt-employee-row,.oneagnt-commander button,.evo-home-kpi):hover {transform:translateY(-2px);border-color:#c69b59;}
+ .evo-home-dashboard :is(.lighthouse-actions button,.oneagnt-commander button,.evo-home-btn):active {transform:translateY(1px);}
+ .evo-home-dashboard .evo-home-composer:focus-within {border-color:#d99432;}
+ .evo-home-dashboard[data-loading="1"] .evo-home-kpi-grid {animation:oneagnt-loading-border 1.8s ease-in-out infinite;}
+ #content>.page {animation:oneagnt-panel-enter .2s ease-out backwards;}
+ .lighthouse-more>summary svg,.lighthouse-account summary svg:last-child {transition:transform .18s ease;}
+ .lighthouse-account[open] summary svg:last-child {transform:rotate(180deg);}
+}
+@media(prefers-reduced-motion:reduce) {
+ #content>.page,#chat-persistent-host .evo-home-dashboard *,#app-shell-aside * {animation:none!important;transition:none!important;}
+}
+
+html body #app:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-primary {padding:8px!important;gap:2px!important;}
+html body #app:has(#chat-persistent-host:not([hidden]) .oneagnt-lighthouse-hero) #app-shell-aside .react-chat-aside-nav-item {font-size:15px!important;min-height:38px!important;height:38px!important;flex-basis:38px!important;margin:0!important;}
+
+/* Sidebar lower navigation: retain complete labels in the narrow shell. */
+html body #app #app-shell-aside .shell-view-tab {min-width:0!important;flex:1 1 0!important;padding:5px 3px!important;gap:3px!important;font-size:12px!important;}
+html body #app #app-shell-aside .shell-view-tab svg {width:14px!important;height:14px!important;flex-shrink:0;}
+html body #app #app-shell-aside .shell-view-tab span {overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;max-width:none!important;}
+html body #app #app-shell-aside.collapsed:not(.is-hover-expanded) .shell-view-tab {display:none!important;}
+html body #app #app-shell-aside.is-hover-expanded {width:218px!important;min-width:218px!important;max-width:218px!important;flex-basis:218px!important;}
+html body #app #app-shell-aside .react-chat-aside-nav-item {scroll-margin-block:8px;}
+html[data-theme="dark"] .oneagnt-voice-controls {background:#292a29!important;color:#eee9df!important;border-color:#55564e!important;} html[data-theme="dark"] .oneagnt-voice-controls button {color:#eee9df;background:#38382f;border:1px solid #706452;}
+
+/* Match the startup screen's chamfered industrial viewport. */
+html body #app {clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px);}
+body::after {content:"";position:fixed;inset:4px;z-index:2147483000;pointer-events:none;background:linear-gradient(135deg,transparent 11px,#ba9c6c 11px 12px,transparent 12px) top left/24px 24px no-repeat,linear-gradient(225deg,transparent 11px,#ba9c6c 11px 12px,transparent 12px) top right/24px 24px no-repeat,linear-gradient(315deg,transparent 11px,#ba9c6c 11px 12px,transparent 12px) bottom right/24px 24px no-repeat,linear-gradient(45deg,transparent 11px,#ba9c6c 11px 12px,transparent 12px) bottom left/24px 24px no-repeat;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);border:1px solid #8c826355;}
+
+/* Boot-matched chamfered edges: keep OneAgent's industrial cut corners instead of square cards. */
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) .evo-home-dashboard:not(.evo-home-dashboard--overview) {
+  --oa-boot-cut-lg: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+  --oa-boot-cut-md: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  --oa-boot-cut-sm: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+}
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) .evo-home-dashboard:not(.evo-home-dashboard--overview) :is(
+  .oneagnt-lighthouse-hero,
+  .evo-home-composer,
+  .lighthouse-lower>section,
+  .evo-home-kpi-grid
+) { border-radius:0!important; clip-path:var(--oa-boot-cut-lg); }
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) .evo-home-dashboard:not(.evo-home-dashboard--overview) :is(
+  .oneagnt-context-rail>section,
+  .evo-home-card,
+  .lighthouse-more
+) { border-radius:0!important; clip-path:var(--oa-boot-cut-md); }
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) .evo-home-dashboard:not(.evo-home-dashboard--overview) :is(
+  .lighthouse-actions button,
+  .lighthouse-resources>a,
+  .lighthouse-recent button,
+  .oneagnt-employee-row,
+  .oneagnt-commander button,
+  .evo-home-btn,
+  .lighthouse-tabs button,
+  .lighthouse-titlebar input,
+  .lighthouse-account>div,
+  .evo-home-composer__input,
+  .evo-home-composer__tools button
+) { border-radius:0!important; clip-path:var(--oa-boot-cut-sm); }
+body:has(#chat-persistent-host:not([hidden]) .evo-home-dashboard:not(.evo-home-dashboard--overview)) #app-shell-aside .react-chat-aside-nav-item {
+  border-radius:0!important;
+  clip-path:polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+
+:root {
+  --oa-shell-chamfer: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+}
+body::after {inset:0!important;border:0!important;background:url('/images/oneagent-lighthouse-boot.png') center/100% 100% no-repeat!important;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,22px 22px,22px calc(100% - 22px),calc(100% - 22px) calc(100% - 22px),calc(100% - 22px) 22px,22px 22px)!important;pointer-events:none!important;}
+html body #app {box-sizing:border-box;border:10px solid #161a1d;clip-path:var(--oa-shell-chamfer);}
+
+/* One viewport-sized backdrop for the menu routes and the settings workspace. */
+html body {
+  --oa-backdrop-shade: linear-gradient(90deg, #121619f2, #121619db 64%, #121619c9);
+  background: var(--oa-backdrop-shade), url('/images/oneagent-lighthouse-boot.png') center / 100% 100% no-repeat fixed !important;
+}
+html[data-theme='light'] body {
+  --oa-backdrop-shade: linear-gradient(90deg, #f6eee3f5, #f6eee3eb);
+}
+html body #app,
+html body #app :is(#main-col, #content, #app-shell-aside),
+html body #app #content > .page {
+  background: transparent !important;
+}
+body:has(#evopanel-settings-modal-overlay) #app {
+  visibility: hidden;
+}
+/* Observability mounts beside #app, so the transparent settings surface must
+   hide that workspace as well while it owns the window. */
+body:has(> #evopanel-settings-modal-overlay:not(.react-chat-modal-overlay--closing)) > #obs-fullscreen-root {
+  display: none !important;
+}
+#obs-fullscreen-root {
+  clip-path: var(--oa-shell-chamfer);
+}
+html:not([data-theme='light']) #obs-fullscreen-root,
+html:not([data-theme='light']) #obs-fullscreen-root .obs-dashboard-root {
+  color-scheme: dark;
+  --bg-main: #171a1d !important;
+  --bg-card: #222528 !important;
+  --bg-card-strong: #292b2d !important;
+  --border: #aa94633d !important;
+  --obs-page-bg: transparent !important;
+  --obs-sidebar-bg: transparent !important;
+  --obs-main-bg: transparent !important;
+  --obs-nav-color: #cec8bc !important;
+  --obs-nav-hover-bg: #c3944820 !important;
+  --obs-chip-bg: #232629 !important;
+  --obs-chip-color: #eee5d5 !important;
+  --obs-refresh-bg: #232629 !important;
+  --obs-tabs-active-bg: #ae85442b !important;
+  --obs-tabs-active-color: #efbd70 !important;
+  --obs-table-head-bg: #26292c !important;
+  --obs-drawer-bg: #202325 !important;
+  --obs-card-overlay: none !important;
+  --obs-card-shine: none !important;
+}
+html:not([data-theme='light']) #obs-fullscreen-root :is(.sidebar, .main-panel) {
+  background: transparent !important;
+  backdrop-filter: none;
+}
+html:not([data-theme='light']) #obs-fullscreen-root .nav-item.active {
+  background: #b0813933;
+  color: #f2c582;
+  box-shadow: inset 2px 0 #dfaa57;
+  border-radius: 4px;
+}
+html:not([data-theme='light']) #obs-fullscreen-root :is(.card, .metric-card) {
+  border-radius: 6px;
+  border-color: #aa94633d;
+}
+#obs-fullscreen-root .brand-mark {
+  background: url('/images/oneagnt-workbench-reference.png') -24px -10px / 1672px 941px no-repeat;
+  color: transparent;
+  box-shadow: none;
+}
+/* The observability bundle loads its own theme after the shell stylesheet. */
+html body #obs-fullscreen-root .brand-mark {
+  background: #242729 url('/images/logo.png') center / 75% auto no-repeat !important;
+  color: transparent !important;
+  box-shadow: inset 0 0 0 1px #ad90594d !important;
+}
+html:not([data-theme='light']) body #obs-fullscreen-root .nav-item.active {
+  background: #b0813933 !important;
+  color: #f2c582 !important;
+  box-shadow: inset 2px 0 #dfaa57 !important;
+}
+html:not([data-theme='light']) body #obs-fullscreen-root :is(.token-cost-panel__block, .agent-live-pills .pill:not(.live)) {
+  background: #202529 !important;
+  color: #d8d1c5 !important;
+  border: 1px solid #aa946340;
+}
+html:not([data-theme='light']) body #obs-fullscreen-root :is(.token-cost-panel__label, .token-cost-panel__hint) {
+  color: #bcb3a4 !important;
+}
+html body #xiaomi-global-assistant .xm-edge-wrap {
+  right: max(28px, env(safe-area-inset-right));
+}
+html body #xiaomi-global-assistant .xm-edge-tab {
+  position: relative;
+  border: 1px solid #9f805a99 !important;
+  border-radius: 7px !important;
+  background: linear-gradient(150deg, #333436, #1b2024) !important;
+  color: #efc586 !important;
+}
+html body #xiaomi-global-assistant .xm-edge-tab-label { color: inherit !important; }
+/* The settings canvas and the opening in the frame share the same inner edge. */
+body:has(#evopanel-settings-modal-overlay)::after {
+  clip-path: polygon(evenodd,
+    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    34px 22px, 22px 34px, 22px calc(100% - 34px),
+    34px calc(100% - 22px), calc(100% - 34px) calc(100% - 22px),
+    calc(100% - 22px) calc(100% - 34px), calc(100% - 22px) 34px,
+    calc(100% - 34px) 22px, 34px 22px) !important;
+}
+#evopanel-settings-modal-overlay.react-chat-modal-overlay {
+  inset: 22px;
+  width: auto;
+  height: auto;
+  background: transparent !important;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+#evopanel-settings-modal-overlay > .react-chat-modal-card--settings {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+}
+#evopanel-settings-modal-overlay :is(.react-chat-modal-body--settings, .settings-modal-root, .settings-layout--modal-hub, .settings-hub-main, .settings-subview-stack, .settings-subview-panel, .settings-subview-panel-inner, .settings-modal-pane, .settings-group) {
+  background: transparent !important;
+}
+#evopanel-settings-modal-overlay :is(.settings-group, .config-section) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+#evopanel-settings-modal-overlay .config-section-title {
+  border-block-end-color: #bd945640;
+}
+#evopanel-settings-modal-overlay .settings-layout--modal-hub .settings-nav {
+  background: transparent !important;
+  border-inline-end: 0;
+  box-shadow: none;
+  padding-inline-start: max(16px, env(safe-area-inset-left));
+  scrollbar-width: none;
+}
+#evopanel-settings-modal-overlay .settings-layout--modal-hub .settings-nav::-webkit-scrollbar {
+  display: none;
+}
+#evopanel-settings-modal-overlay .react-chat-modal-close--settings-corner {
+  margin-inline-end: 12px;
+}
+body:has(#boot-splash)::after {display:none!important;}
+
+html body #app #app-shell-aside.shell-aside-host,
+html body #app #app-shell-aside :is(.react-chat-aside-toolbar, .react-chat-aside-primary, .shell-aside-recent, .shell-aside-bottom-bar) {
+  background: transparent !important;
+  box-shadow: none;
+}
+html body #app #app-shell-aside .react-chat-aside-primary {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+html body #app #app-shell-aside .react-chat-aside-primary:is(:hover, :focus-within) {
+  scrollbar-color: #8c826388 transparent;
+}
+html body #app #app-shell-aside .shell-account-menu {
+  inset-inline: 0 auto;
+  width: min(192px, calc(100vw - 40px));
+  box-sizing: border-box;
+  max-height: min(460px, calc(100dvh - 80px));
+  overflow: auto;
+}
+html body #app #app-shell-aside:has(.shell-account-menu:not([hidden])) {
+  overflow: visible;
+  z-index: 80;
+}
+.react-chat-reasoning-picker { position: relative; }
+.react-chat-reasoning-picker > summary {
+  display: grid;
+  align-items: center;
+  white-space: nowrap;
+  list-style: none;
+}
+.react-chat-reasoning-options {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 8px);
+  z-index: 70;
+  display: grid;
+  min-width: 104px;
+  max-height: min(280px, 50dvh);
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border, #706452);
+  border-radius: 8px;
+  background: var(--bg-secondary, #252a30);
+  box-shadow: 0 6px 22px #0005;
+}
+.react-chat-reasoning-options button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+.react-chat-reasoning-options button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.react-chat-reasoning-options:has(input[type='range']) {
+  width: min(290px, calc(100dvw - 44px));
+  gap: 6px;
+  padding: 10px;
+}
+.react-chat-reasoning-options input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: #e4ad5b;
+  cursor: ew-resize;
+}
+.react-chat-reasoning-ticks {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.react-chat-reasoning-ticks button { padding: 4px 6px; text-align: center; }
+
+/* Shared panel depth without adding another background to the workspace. */
+html:not([data-theme='light']) body {
+  --oa-raised-surface: linear-gradient(155deg, #2b2d2f, #1b1e20 65%);
+  --oa-raised-edge: #b497624a;
+  --oa-raised-shadow: inset 0 1px #ffdfab18, inset 0 -1px #0005, 0 8px 22px #0004;
+}
+html:not([data-theme='light']) :is(
+  #content > .page :is(.card, .stat-card, .config-section),
+  #evopanel-settings-modal-overlay :is(.modal-card, .settings-card),
+  #obs-fullscreen-root :is(.card, .metric-card),
+  #app-shell-aside .shell-account-menu,
+  .react-chat-reasoning-options,
+  #xiaomi-global-assistant :is(.xiaomi-assistant-panel, [role='dialog'])
+) {
+  background: var(--oa-raised-surface) !important;
+  border-color: var(--oa-raised-edge) !important;
+  box-shadow: var(--oa-raised-shadow);
+}
+:is(#app-shell-aside .shell-account-menu, .react-chat-reasoning-options, #xiaomi-global-assistant [role='dialog']) {
+  max-width: calc(100dvw - 36px);
+  overscroll-behavior: contain;
+}
+:is(#app-shell-aside, #content, #obs-fullscreen-root, #evopanel-settings-modal-overlay) :focus-visible {
+  outline: 2px solid #d5a557;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :is(#app-shell-aside .react-chat-aside-nav-item, #obs-fullscreen-root .nav-item, #evopanel-settings-modal-overlay .settings-nav-item) {
+    transition: background-color 120ms ease, box-shadow 120ms ease;
+  }
+  :is(#app-shell-aside .react-chat-aside-nav-item, #obs-fullscreen-root .nav-item, #evopanel-settings-modal-overlay .settings-nav-item):hover {
+    box-shadow: inset 0 1px #ffdfab20, 0 2px 7px #0003;
+  }
+}

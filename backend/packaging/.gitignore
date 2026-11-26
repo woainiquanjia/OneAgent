@@ -1,0 +1,3 @@
+# Commit official-plugins-bundle.tar.gz (~20MB) so CI / clean clones unpack locally.
+# Keep zip out of git; unpacked tree stays gitignored via official-plugins-bundle/.gitignore.
+official-plugins-bundle.zip

@@ -1,0 +1,50 @@
+
+#boot-splash {background:#101519!important;display:grid!important;place-items:center;}
+#boot-splash .anime-stage {position:relative!important;width:100vw!important;height:auto!important;aspect-ratio:1672/941;max-height:100vh;overflow:hidden;}
+#boot-splash .anime-art {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;animation:none!important;}
+#boot-splash .anime-loader {position:absolute!important;left:3%!important;top:65%!important;bottom:auto!important;right:auto!important;transform:none!important;width:54%!important;height:24%!important;box-sizing:border-box;padding:1.5% 2%!important;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:center;gap:12px!important;background:linear-gradient(100deg,#171d22 85%,#1b2227)!important;border:1px solid #c59d5860;border-left:3px solid #dda752;border-radius:3px!important;backdrop-filter:none!important;}
+#boot-splash .anime-caption {font-size:clamp(13px,1.8vw,28px)!important;color:#f4e5cc;letter-spacing:1px;line-height:1.4;}
+#boot-splash .anime-track {width:100%!important;height:10px!important;flex:none!important;background:#49443b;overflow:hidden;}
+#boot-splash .anime-track span {display:block;width:0!important;height:100%;background:linear-gradient(90deg,#b97622,#ffd489)!important;animation:none!important;transform:none!important;}
+#boot-splash .anime-loader small {display:block!important;color:#c8b99d;font-size:clamp(9px,.8vw,13px);}
+#boot-splash .anime-glow,#boot-splash .core-energy {display:none!important;}
+#boot-splash .boot-scan {position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#b7e8f21a 49%,transparent 55%);animation:oa-boot-scan 7s linear infinite;}
+#boot-splash .boot-ring {position:absolute;right:2%;top:8%;width:25%;aspect-ratio:1;border:2px dashed #a5dce757;border-radius:50%;pointer-events:none;animation:oa-boot-ring 32s linear infinite;}
+#boot-splash .anime-spark {animation-duration:5s!important;}
+#boot-splash .boot-retry {align-self:flex-start;flex-shrink:0;}
+@media(prefers-reduced-motion:reduce) {#boot-splash * {animation:none!important;}}
+
+#boot-splash .boot-percent {position:absolute;right:4%;top:8%;font-size:clamp(16px,2vw,32px);color:#f8cd85;}
+#boot-splash .anime-caption {padding-right:65px;font-size:clamp(12px,1.4vw,23px)!important;}
+.boot-module-list {display:flex;flex-wrap:wrap;gap:6px 14px;font-size:clamp(10px,.85vw,14px);color:#918c82;}
+.boot-module-list [data-state=done] {color:#e5bd7b;}.boot-module-list [data-state=loading] {color:#bee5ec;}
+#boot-splash .anime-loader {height:auto!important;min-height:24%!important;}
+
+/* Startup voice: a compact, optional control with a live speaking waveform. */
+#boot-splash .boot-audio-controls {display:flex;align-items:center;gap:10px;min-height:26px;color:#a9b7b8;font-size:clamp(10px,.78vw,13px);}
+#boot-splash .boot-sound-button {appearance:none;border:1px solid #8f805c66;border-radius:3px;background:#242a2c;color:#e5bd7b;padding:4px 9px;font:inherit;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s;}
+#boot-splash .boot-sound-button:hover {background:#34352f;border-color:#dda752;}
+#boot-splash .boot-sound-button:focus-visible {outline:2px solid #f8cd85;outline-offset:2px;}
+#boot-splash .boot-sound-button[data-state=blocked] {color:#fff0d0;border-color:#dda752;background:#493c27;}
+#boot-splash .boot-voice-wave {display:inline-flex;align-items:center;justify-content:center;gap:3px;width:48px;height:24px;opacity:.35;transition:opacity .2s;}
+#boot-splash .boot-voice-wave i {display:block;width:3px;height:4px;border-radius:3px;background:linear-gradient(180deg,#f8cd85,#b97622);transition:height .13s ease;transform-origin:center;}
+#boot-splash .boot-voice-wave[data-state=playing] {opacity:1;}
+#boot-splash .boot-voice-wave[data-state=playing] i {height:var(--voice-level,12px);box-shadow:0 0 7px #dda75255;}
+#boot-splash .boot-sound-hint {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#boot-splash .anime-track {position:relative;border:1px solid #8f805c55;border-radius:2px;}
+#boot-splash .anime-track span {position:relative;min-width:0;box-shadow:0 0 10px #dda75266;transition:width .12s linear;}
+
+#boot-splash .boot-scan {animation:none!important;transform:translateX(var(--boot-scan-x,-65%));transition:transform .3s ease;}
+#boot-splash .boot-ring {animation:none!important;transform:rotate(var(--boot-ring-angle,0deg));transition:transform .3s ease;}
+#boot-splash .boot-module-list [data-state=error] {color:#ffb39c;}
+#boot-splash .anime-track span::after {content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,#fff5d477 50%,transparent 80%);}
+@media(max-width:600px) {#boot-splash .boot-audio-controls {gap:6px;} #boot-splash .boot-sound-hint {display:none;} #boot-splash .boot-voice-wave {width:38px;} #boot-splash .anime-loader {gap:6px!important;}}
+@media(prefers-reduced-motion:reduce) {#boot-splash .anime-track span::after {display:none;} #boot-splash .boot-voice-wave i {transition:none;}}
+
+/* Indeterminate motion signals activity without inventing completion. */
+@keyframes oneagent-wait-scan {from {translate:-100% 0;}to {translate:350% 0;}}
+#boot-splash[data-state="loading"] .anime-track::after {content:"";position:absolute;inset:0 auto 0 0;width:25%;background:linear-gradient(90deg,transparent,#fff0c9aa,transparent);pointer-events:none;animation:oneagent-wait-scan 1.8s linear infinite;}
+#boot-splash[data-state="loading"] .boot-ring {animation:oa-boot-ring 24s linear infinite!important;}
+#boot-splash[data-state="loading"] .boot-scan {animation:oa-boot-scan 7s linear infinite!important;}
+#boot-splash .anime-track span {transition:width .35s ease-out!important;}
+@media(prefers-reduced-motion:reduce) {#boot-splash .anime-track::after,#boot-splash .boot-ring,#boot-splash .boot-scan {animation:none!important;}}
